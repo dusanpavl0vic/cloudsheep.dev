@@ -1,0 +1,16 @@
+export const styles = {
+  category: 'text-eyebrow mt-7 mb-3 text-acc',
+  lead: 'text-lead mt-5 max-w-[680px]',
+  facts: 'mt-block grid border-t border-l border-line bg-card sm:grid-cols-2 lg:grid-cols-4',
+  fact: 'border-r border-b border-line p-5',
+  factLabel: 'font-mono text-[12.5px] text-tx-3',
+  factValue: 'mt-1.5 font-semibold text-hd',
+  grid: 'mt-block grid items-start gap-x-[clamp(24px,4vw,56px)] gap-y-10 lg:grid-cols-2',
+  body: 'text-lead flex max-w-[620px] flex-col gap-5',
+  stackTitle: 'mt-8 text-[20px]',
+  stack: 'mt-4 flex flex-wrap gap-x-5 gap-y-3',
+  tech: 'flex items-center gap-2.5 text-[15px] font-semibold text-hd',
+  next: 'lift flex items-center justify-between gap-5 border border-line bg-card p-[clamp(22px,3vw,40px)] text-hd',
+  nextName: 'font-display text-[clamp(24px,1.2vw+17px,34px)] leading-tight font-bold',
+  nextArrow: 'plate grid size-11 flex-none place-items-center',
+}

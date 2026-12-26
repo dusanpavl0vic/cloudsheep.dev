@@ -1,5 +1,8 @@
 # Server setup — Hetzner + Coolify
 
+> **Napomena:** uputstvo je pisano za staru aplikaciju sa bazom. Sajt je sada statičan, pa Postgres,
+> njegov backup i poddomeni `admin` i `api` više nisu potrebni za nov server.
+
 Ovo se radi **jednom, ručno**, i traje oko 45 minuta od kojih je polovina čekanje DNS-a.
 Posle ovoga deploy je `git push` u `prod`, a ovaj dokument više ne treba.
 
@@ -239,7 +242,7 @@ Posle registracije:
 
 ## 5. Dalje
 
-Konfiguracija aplikacije i baze je u [`COOLIFY.md`](COOLIFY.md).
+Puštanje aplikacije je opisano u [`DEPLOY.md`](DEPLOY.md).
 
 ---
 

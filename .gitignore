@@ -23,21 +23,9 @@ playwright/.cache
 test-results
 .lighthouseci
 
-# Izvezeni logotipi (`brand/README.md`)
-# Kopije marke iz `packages/ui/src/atoms/Logo/SheepMark.tsx`, za upotrebu van koda.
-# Ne prate se: izvor je komponenta, a dva izvora istine se tiho raziđu. Regenerišu se ručno.
-brand/
-
-# Deploy
-
 # Env
-# Ugovori se PRATE, vrednosti nikad. Dva su, i imena kažu koje okruženje opisuju:
-#   `.env.example`             → lokalni rad, kopira se u `.env`
-#   `.env.production.example`  → šta se upisuje u Coolify; ovde se ne kopira nigde
 .env
 .env.*
-!.env.example
-!.env.production.example
 *.local
 
 # Tajne koje ne smeju u repo ni slučajno
@@ -89,16 +77,8 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 
-# Izvezena uputstva. Izvor istine su `docs/` i `infra/*.md`; PDF je izvod koji
-# ne prati njihove izmene, pa se ne prati ni u gitu.
-# Pravila su usidrena (`/…`): `*.pdf` i `uploads/` su ranije hvatali i IZVORNI kod —
-# rutu `cv.pdf/route.ts` i foldere `src/app/uploads`, `src/server/uploads`.
-/*.pdf
-/docs/**/*.pdf
-/infra/**/*.pdf
-# Otpremljene slike (lokalni UPLOAD_DIR) i test otpremanja.
-/uploads/
-/.test-uploads/
+# Beleške za učenje, samo na ovom računaru
+/ucenje/
 
 # Lokalne pomoćne skripte (snimci, probe) — nikad u repo
 *.tmp.mjs

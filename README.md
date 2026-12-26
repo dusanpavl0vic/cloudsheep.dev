@@ -1,62 +1,58 @@
 # CloudSheep
 
-Jedna Next.js aplikacija: javni sajt `cloudsheep.dev` (en, sr), admin panel na `/admin` i
-API na `/api` (ADR 0009). Baza je Postgres preko Prisma-e, a deploy je jedan Docker image
-iz CI-ja (ADR 0017).
+Sajt inženjerskog studija [cloudsheep.dev](https://cloudsheep.dev): projekti, beleške, kalkulatori i
+kontakt, na engleskom (`/`) i srpskom (`/sr`). Čist frontend: Next.js u build-u napravi statične HTML
+fajlove, bez servera i baze.
 
-## Quickstart
+## Pokretanje
+
+Potrebni su Node 22.18 ili noviji i pnpm.
 
 ```bash
-corepack enable
 pnpm install
-docker compose -f infra/docker-compose.dev.yml up -d   # Postgres: appdb + appdb_test na :5432
-cp .env.example .env                                     # popuni JWT_SECRET i SEED_ADMIN_*
-pnpm db:deploy && pnpm db:seed                           # šema + početni sadržaj i admin nalog
-pnpm dev                                                 # http://localhost:3000
+pnpm dev
 ```
 
-Admin je na http://localhost:3000/admin (nalog iz `SEED_ADMIN_EMAIL/PASSWORD`). Bez SMTP-a
-u `.env` dev server ne šalje mejl, nego link za potvrdu upita i newslettera ispiše u log.
+| Komanda         | Šta radi                                                           |
+| --------------- | ------------------------------------------------------------------ |
+| `pnpm dev`      | razvojni server na `localhost:3000`                                |
+| `pnpm build`    | statični sajt u `out/`                                             |
+| `pnpm start`    | služi `out/` kao na produkciji                                     |
+| `pnpm test`     | unit testovi (Vitest)                                              |
+| `pnpm e2e`      | Playwright: SEO, pristupačnost, raspored od 320 px, linkovi, forme |
+| `pnpm lh`       | Lighthouse za glavne stranice, na telefonu i računaru              |
+| `pnpm validate` | tipovi, lint, testovi, build i e2e; pokreni pre push-a             |
 
-## Komande
+`e2e` i `lh` rade nad `out/`, pa prvo pokreni `build`. Lokalno koriste instalirani Chrome.
 
-```bash
-pnpm dev              # dev server
-pnpm test             # Vitest: unit + baza (appdb_test)
-pnpm e2e              # Playwright nad produkcionim build-om
-pnpm lint             # ESLint (sa pravilima repoa iz eslint-rules/)
-pnpm typecheck        # tsc --noEmit
-pnpm build            # produkcioni build (standalone)
-pnpm size             # JS budžet po javnoj ruti (200 KB gzip, ADR 0014)
-pnpm lh               # Lighthouse CI
-pnpm validate         # typecheck · lint · test · build · size — mora proći pre PR-a
+## Struktura
+
+```
+src/
+  app/          rute: (en) i (sr)/sr; tanki fajlovi koji zovu view
+  views/        jedna stranica = jedan view, isti za oba jezika
+  components/   ui · layout · sections · projects · tools · notes · contact
+  features/     kalkulatori: računica, tekst i registar
+  content/      projekti, beleške, oblasti, tehnologije
+  i18n/         jezici i rečnici
+  lib/          podaci o sajtu, metapodaci, JSON-LD
+e2e/            testovi u pregledaču
+infra/          nginx, deploy, server, Search Console
 ```
 
-## Provera produkcionog image-a lokalno
+Svaka komponenta ima svoj folder: `X.tsx`, `X.styles.ts` (Tailwind klase), po potrebi `useX.ts` i
+`X.utils.ts`, i `index.ts`.
 
-```bash
-docker build -t cloudsheep:local .
-export JWT_SECRET=$(openssl rand -hex 24) SEED_ADMIN_PASSWORD=$(openssl rand -hex 12)
-docker compose -f infra/docker-compose.yml up          # app :3000, Mailpit :8025, mem_limit 768m
-```
+## Česte izmene
 
-Detalji i e2e nad image-om su u [`DEPLOYMENT.md`](DEPLOYMENT.md) §4.
+- **Mejl i linkovi:** `src/lib/site.ts`. Novi mejl se menja samo tu.
+- **Projekat:** dodaj objekat u `src/content/projects.ts`. Stranica, filter i sitemap nastaju sami.
+- **Beleška:** `src/content/notes.ts`, najnovija prva.
+- **Kalkulator:** folder u `src/features/calculators/definitions/` sa `logic.ts` i `text.ts`, pa po
+  jedan red u `registry.ts` i `texts.ts`. Dodaj proveru u `calculators.test.ts`.
+- **Tekst na sajtu:** `src/i18n/dictionaries/en.ts` i `sr.ts`. TypeScript prijavljuje prevod koji fali.
+- **Boje, fontovi, razmaci:** `src/app/globals.css`.
 
-## Stek
+## Grane
 
-Next.js 16 (App Router, Turbopack, standalone) · React 19.2 + React Compiler · TypeScript 6
-· next-yak (CSS bez runtime-a) · next-intl · Redux Toolkit + RTK Query (admin) · react-hook-form
-+ zod 4 · Prisma 6 + PostgreSQL 17 · nodemailer (Gmail SMTP) · Vitest 4 · Playwright
-
-Pinovane verzije su u [`docs/16-tooling-ci.md`](docs/16-tooling-ci.md) §1.
-
-## Dokumentacija
-
-**Počni od [`docs/README.md`](docs/README.md).** Tamo su redosled čitanja i mapa po zadatku.
-Pravila za AI agente su u [`CLAUDE.md`](CLAUDE.md), a arhitektonske odluke u [`docs/adr/`](docs/adr/).
-
-## Deploy
-
-Push u `prod` → CI (provera, image na GHCR) → Coolify webhook → pull + restart. Na serveru se
-ništa ne gradi. Grane, env promenljive i rollback su u [`DEPLOYMENT.md`](DEPLOYMENT.md), server
-u [`infra/SERVER-SETUP.md`](infra/SERVER-SETUP.md), a Coolify u [`infra/COOLIFY.md`](infra/COOLIFY.md).
+`dev` je razvoj, `prod` je produkcija. Puštanje je opisano u [infra/DEPLOY.md](infra/DEPLOY.md).

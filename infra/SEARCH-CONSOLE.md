@@ -1,22 +1,20 @@
 # Google Search Console — posle deploy-a
 
-Radi se **posle** prvog puštanja nove aplikacije (`infra/COOLIFY.md` §5), kad
+Radi se **posle** prvog puštanja nove aplikacije (`infra/DEPLOY.md`), kad
 `https://cloudsheep.dev` vraća novi sajt. Sve korake radiš ti, jer traže tvoj Google nalog.
 
-Šta sajt sada izlaže pretraživačima (ADR 0012, dopuna):
+Šta sajt izlaže pretraživačima:
 
-| Adresa | Ponašanje |
-| --- | --- |
-| `/`, `/projects`, `/projects/<slug>`, `/notes`, `/notes/<slug>`, `/contact` | indeksira se; canonical na samu sebe |
-| `/sr/…` | `noindex, follow` — vidi se u pretrazi samo engleski |
-| `/admin…`, `/api/…` | `X-Robots-Tag: noindex, nofollow` + `Disallow` u `robots.txt` |
-| `admin.cloudsheep.dev` | 301 → `cloudsheep.dev/admin` |
-| `api.cloudsheep.dev` | samo stare `/uploads/…` slike; sve ostalo 301 → `cloudsheep.dev` |
-| `www.cloudsheep.dev` | redirect na golu adresu (Coolify) |
-| `/contact/` (kosa crta) | 308 → `/contact` |
-| `/uses` | 301 → `/#stack` |
-| nepostojeća adresa | pravi **404** (ranije 200 + stranica greške) |
-| `/sitemap.xml` | samo engleske adrese, iz baze, osvežava se bez deploy-a |
+| Adresa                                                                 | Ponašanje                                                   |
+| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `/`, `/projects`, `/tools`, `/notes`, `/contact` i njihove podstranice | indeksira se, canonical na samu sebe                        |
+| `/sr/…`                                                                | indeksira se; `hreflang` povezuje srpsku i englesku verziju |
+| `admin.cloudsheep.dev`, `api.cloudsheep.dev`                           | 301 → `cloudsheep.dev`                                      |
+| `www.cloudsheep.dev`                                                   | redirect na golu adresu (Coolify)                           |
+| `/contact/` (kosa crta)                                                | 301 → `/contact`                                            |
+| `/uses`                                                                | 301 → `/#stack`                                             |
+| nepostojeća adresa                                                     | pravi **404**                                               |
+| `/sitemap.xml`                                                         | sve stranice na oba jezika, pravi se u build-u              |
 
 ## 1. Svojstvo (property) — jednom
 
@@ -37,14 +35,13 @@ Ako svojstvo već postoji (staro, za SPA), ne pravi novo: podaci i istorija osta
 
 - Ako postoji stari sitemap (iz Vite verzije), ostavi ga. Ista adresa sada vraća novi sadržaj.
 - Status treba da bude **Success**, a broj „Discovered pages" jednak broju javnih stranica
-  (početna, projekti, beleške, kontakt + svaki objavljen projekat i beleška).
+  na oba jezika (`grep` ispod daje tačan broj).
 
 Provera pre slanja:
 
 ```bash
 curl -s https://cloudsheep.dev/robots.txt
 curl -s https://cloudsheep.dev/sitemap.xml | grep -c "<loc>"
-curl -s https://cloudsheep.dev/sitemap.xml | grep "/sr"     # mora biti prazno
 ```
 
 ## 3. Zatraži indeksiranje ključnih stranica
@@ -55,8 +52,9 @@ oko 10 zahteva dnevno, pa idi ovim redom:
 1. `https://cloudsheep.dev/`
 2. `https://cloudsheep.dev/projects`
 3. `https://cloudsheep.dev/contact`
-4. `https://cloudsheep.dev/notes`
-5. svaki `https://cloudsheep.dev/projects/<slug>` (studije slučaja)
+4. `https://cloudsheep.dev/sr`
+5. `https://cloudsheep.dev/tools`
+6. svaki `https://cloudsheep.dev/projects/<slug>` (studije slučaja)
 
 Pre zahteva klikni **Test live URL** → **View tested page → Screenshot / HTML**. Mora se videti
 pun sadržaj (render na serveru), a ne prazna stranica. Upravo to je ranije padalo kod SPA.
@@ -70,7 +68,7 @@ greške koji je SPA prikazivala Googlebot-u) i duplikate sa kosom crtom.
   radi** (ne traži uklanjanje), osim ako neka od njih i dalje stoji u rezultatima pretrage.
   Tada: **Indexing → Removals → New request** za tu adresu.
 - U izveštaju **Indexing → Pages**, posle 3–7 dana:
-  - „Excluded by ‘noindex’ tag" za `/sr/…` je **očekivano**.
+  - „Excluded by ‘noindex’ tag" za `/sr/…` je ostatak stare verzije i nestaje posle novog obilaska.
   - „Page with redirect" za `www`, `/contact/` i `/uses` je **očekivano**.
   - „Not found (404)" za stare `…js:9:…` adrese je **očekivano**.
   - „Crawled – currently not indexed" za ključne stranice znači da treba čekati, ili
@@ -79,14 +77,14 @@ greške koji je SPA prikazivala Googlebot-u) i duplikate sa kosom crtom.
 
 ## 5. Šta pratiti
 
-| Kada | Gde | Šta |
-| --- | --- | --- |
-| 2–3 dana | Sitemaps | status Success, broj adresa |
-| 1 nedelja | Pages | ključne stranice „Indexed" |
-| 2–4 nedelje | Performance | upiti, prikazi i klikovi za „cloudsheep" |
-| 28 dana | Core Web Vitals | mobilni LCP/INP/CLS „Good" (potrebno dovoljno posetilaca) |
+| Kada        | Gde             | Šta                                                       |
+| ----------- | --------------- | --------------------------------------------------------- |
+| 2–3 dana    | Sitemaps        | status Success, broj adresa                               |
+| 1 nedelja   | Pages           | ključne stranice „Indexed"                                |
+| 2–4 nedelje | Performance     | upiti, prikazi i klikovi za „cloudsheep"                  |
+| 28 dana     | Core Web Vitals | mobilni LCP/INP/CLS „Good" (potrebno dovoljno posetilaca) |
 
-Novi projekat ili beleška ulaze u sitemap čim se objave u admin-u. Za brže indeksiranje
+Novi projekat, beleška ili kalkulator ulaze u sitemap pri sledećem deploy-u. Za brže indeksiranje
 uradi korak 3 za njihovu adresu.
 
 ## 6. Opciono: Bing

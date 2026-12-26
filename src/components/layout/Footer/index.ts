@@ -1,2 +1,1 @@
-export { default } from './Footer'
-export type * from './Footer.types'
+export { Footer } from './Footer'
