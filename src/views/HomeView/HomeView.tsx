@@ -1,6 +1,5 @@
 import { Banner, CallToAction } from '@/components/sections/CallToAction'
 import { Disciplines } from '@/components/sections/Disciplines'
-import { Estimator } from '@/components/sections/Estimator'
 import { Faq } from '@/components/sections/Faq'
 import { Hero } from '@/components/sections/Hero'
 import { NotesPreview } from '@/components/sections/NotesPreview'
@@ -24,7 +23,6 @@ export const HomeView = ({ locale }: { locale: Locale }) => (
     <StackGrid locale={locale} />
     <Standards locale={locale} />
     <Studio locale={locale} />
-    <Estimator locale={locale} />
     <NotesPreview locale={locale} />
     <Faq locale={locale} />
     <CallToAction locale={locale} />

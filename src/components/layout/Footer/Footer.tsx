@@ -22,7 +22,6 @@ export const Footer = ({ locale }: { locale: Locale }) => {
       title: footer.studio,
       links: [
         { label: nav.services, href: to(ROUTES.services) },
-        { label: footer.timeline, href: to(ROUTES.estimator) },
         { label: 'FAQ', href: to(ROUTES.faq) },
         { label: nav.notes, href: to(ROUTES.notes) },
         { label: nav.contact, href: to(ROUTES.contact) },

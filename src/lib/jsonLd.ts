@@ -85,7 +85,6 @@ export const toolJsonLd = (slug: string, copy: CalculatorCopy, locale: Locale) =
   operatingSystem: 'Any',
   browserRequirements: 'Requires JavaScript',
   isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: 0, priceCurrency: 'EUR' },
 })
 
 export const breadcrumbJsonLd = (

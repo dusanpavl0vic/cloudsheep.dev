@@ -34,21 +34,6 @@ test('kontakt forma vodi kroz tri koraka', async ({ page }) => {
   await expect(page.locator('pre')).toContainText('Kernel module')
 })
 
-test('procena roka stiže u kontakt formu', async ({ page }) => {
-  await page.goto('/')
-  const estimator = page.locator('#estimator')
-  await estimator.getByRole('button', { name: 'Embedded device' }).click()
-  await estimator.getByRole('button', { name: 'Motor control' }).click()
-  await estimator.getByRole('link', { name: 'Send as a brief' }).click()
-  await page.waitForURL(/\/contact/)
-  await page.getByRole('button', { name: /Embedded or IoT/ }).click()
-  await page.getByRole('button', { name: 'Continue' }).click()
-  await page.getByRole('button', { name: 'Just an idea' }).click()
-  await page.getByRole('button', { name: 'Flexible' }).click()
-  await page.getByRole('button', { name: 'Continue' }).click()
-  await expect(page.getByLabel('Tell me about the project')).toHaveValue(/Motor control/)
-})
-
 test('filter projekata', async ({ page }) => {
   await page.goto('/projects')
   const cards = page.locator('main li:visible > a')

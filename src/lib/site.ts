@@ -14,7 +14,6 @@ export const ROUTES = {
   studio: '/#studio',
   services: '/#services',
   faq: '/#faq',
-  estimator: '/#estimator',
   stack: '/#stack',
   projects: '/projects',
   tools: '/tools',

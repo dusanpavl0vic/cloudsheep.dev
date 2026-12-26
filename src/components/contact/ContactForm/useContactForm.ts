@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useState } from 'react'
 import { SITE } from '@/lib/site'
 import type { Dictionary } from '@/i18n'
 import type { Locale } from '@/i18n/config'
@@ -15,17 +15,7 @@ import {
 
 const INTL_LOCALE: Record<Locale, string> = { en: 'en-GB', sr: 'sr-Latn-RS' }
 
-const noSubscription = () => () => undefined
-/** Tekst koji je poslao alat za rokove (`/contact?brief=…`). Na serveru je uvek prazan. */
-const useBriefFromUrl = () =>
-  useSyncExternalStore(
-    noSubscription,
-    () => new URLSearchParams(window.location.search).get('brief') ?? '',
-    () => '',
-  )
-
 export const useContactForm = (locale: Locale, t: Dictionary['contact']) => {
-  const briefFromUrl = useBriefFromUrl()
   const [edits, setEdits] = useState<Partial<Brief>>({})
   const [step, setStep] = useState<Step>(1)
   const [error, setError] = useState<StepError | null>(null)
@@ -33,7 +23,7 @@ export const useContactForm = (locale: Locale, t: Dictionary['contact']) => {
   // Datumi se računaju tek na klik, pa HTML sa servera ne zavisi od dana kad je napravljen.
   const [callDays, setCallDays] = useState<CallDay[]>([])
 
-  const brief: Brief = { ...EMPTY_BRIEF, message: briefFromUrl, ...edits }
+  const brief: Brief = { ...EMPTY_BRIEF, ...edits }
 
   const rows = [
     [t.summaryRows.need, brief.need && t.needs[brief.need].title],
