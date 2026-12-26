@@ -1,5 +1,5 @@
 export const styles = {
-  root: 'relative mx-auto aspect-[6/7] sm:aspect-[6/5.4] w-full max-w-[600px] text-[13px]',
+  root: 'relative mx-auto aspect-[6/7] min-h-[400px] sm:aspect-[6/5.4] sm:min-h-0 w-full max-w-[600px] text-[13px]',
   mono: 'font-mono text-[11px] text-tx-3',
   window:
     'absolute top-[6%] left-0 w-[86%] border border-line bg-card shadow-[10px_-10px_0_var(--color-plate)]',
