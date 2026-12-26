@@ -1,20 +1,19 @@
 # Google Search Console — posle deploy-a
 
-Radi se **posle** prvog puštanja nove aplikacije (`infra/DEPLOY.md`), kad
+Radi se **posle** prvog puštanja nove aplikacije ([DEPLOY.md](DEPLOY.md)), kad
 `https://cloudsheep.dev` vraća novi sajt. Sve korake radiš ti, jer traže tvoj Google nalog.
 
 Šta sajt izlaže pretraživačima:
 
-| Adresa                                                                 | Ponašanje                                                   |
-| ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| `/`, `/projects`, `/tools`, `/notes`, `/contact` i njihove podstranice | indeksira se, canonical na samu sebe                        |
-| `/sr/…`                                                                | indeksira se; `hreflang` povezuje srpsku i englesku verziju |
-| `admin.cloudsheep.dev`, `api.cloudsheep.dev`                           | 301 → `cloudsheep.dev`                                      |
-| `www.cloudsheep.dev`                                                   | redirect na golu adresu (Coolify)                           |
-| `/contact/` (kosa crta)                                                | 301 → `/contact`                                            |
-| `/uses`                                                                | 301 → `/#stack`                                             |
-| nepostojeća adresa                                                     | pravi **404**                                               |
-| `/sitemap.xml`                                                         | sve stranice na oba jezika, pravi se u build-u              |
+| Adresa                                                                 | Ponašanje                                                            |
+| ---------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `/`, `/projects`, `/tools`, `/notes`, `/contact` i njihove podstranice | indeksira se, canonical na samu sebe                                 |
+| `/sr/…`                                                                | indeksira se; `hreflang` povezuje srpsku i englesku verziju          |
+| `www.cloudsheep.dev`                                                   | redirect na golu adresu (Cloudflare, [DEPLOY.md](DEPLOY.md) korak 4) |
+| `/contact/` (kosa crta)                                                | 308 → `/contact`                                                     |
+| `/uses`                                                                | 301 → `/#stack`                                                      |
+| nepostojeća adresa                                                     | pravi **404**                                                        |
+| `/sitemap.xml`                                                         | sve stranice na oba jezika, pravi se u build-u                       |
 
 ## 1. Svojstvo (property) — jednom
 
@@ -23,7 +22,7 @@ Najbolje je **Domain** svojstvo: pokriva `https`, `www` i sve poddomene jednim p
 1. https://search.google.com/search-console → **Add property** → **Domain** → `cloudsheep.dev`.
 2. Google prikaže **TXT** zapis (`google-site-verification=…`). Kopiraj ga.
 3. Cloudflare → `cloudsheep.dev` → **DNS → Records → Add record**: Type `TXT`, Name `@`,
-   Content = vrednost iz koraka 2, TTL Auto. (Proxy kolona ne postoji za TXT.)
+   Content = vrednost iz koraka 2.
 4. Nazad u Search Console → **Verify**. Ako ne prođe odmah, sačekaj 5–30 minuta.
    Provera sa računara: `dig +short TXT cloudsheep.dev`.
 

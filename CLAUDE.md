@@ -18,7 +18,7 @@ srpski na `/sr`. Struktura, komande i česte izmene su u `README.md`.
 - **Svaki tekst postoji na oba jezika.** Tip `Localized` i `Dictionary` to proveravaju.
 - **Novi kalkulator = novi folder + red u registru.** Komponenta `Calculator` se ne menja.
 - **Na sajt idu samo tvrdnje koje mogu da se provere** (projekat sa izvornim kodom, broj iz podataka).
-- `infra/nginx.conf` i `scripts/serve.mjs` moraju da se ponašaju isto.
+- Preusmerenja i zaglavlja su u `public/_redirects` i `public/_headers`; `scripts/serve.mjs` ih čita odatle za testove.
 - Funkcije su arrow funkcije, fajl ima najviše 200 linija. Komentari su na srpskom i objašnjavaju zašto.
 
 ## Pre push-a

@@ -37,7 +37,7 @@ src/
   i18n/         jezici i rečnici
   lib/          podaci o sajtu, metapodaci, JSON-LD
 e2e/            testovi u pregledaču
-infra/          nginx, deploy, server, Search Console
+docs/           Cloudflare Pages, domen i Search Console
 ```
 
 Svaka komponenta ima svoj folder: `X.tsx`, `X.styles.ts` (Tailwind klase), po potrebi `useX.ts` i
@@ -53,6 +53,9 @@ Svaka komponenta ima svoj folder: `X.tsx`, `X.styles.ts` (Tailwind klase), po po
 - **Tekst na sajtu:** `src/i18n/dictionaries/en.ts` i `sr.ts`. TypeScript prijavljuje prevod koji fali.
 - **Boje, fontovi, razmaci:** `src/app/globals.css`.
 
-## Grane
+## Objavljivanje
 
-`dev` je razvoj, `prod` je produkcija. Puštanje je opisano u [infra/DEPLOY.md](infra/DEPLOY.md).
+Cloudflare Pages prati granu `main`: svaki push na nju pravi i objavljuje sajt. GitHub Actions paralelno pokreće
+provere. Rad ide na `dev`, pa kroz pull request u `main`, da provere prođu pre objave.
+
+Podešavanje, domen i povratak na staru verziju: [docs/DEPLOY.md](docs/DEPLOY.md).

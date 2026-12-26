@@ -1,10 +1,12 @@
 name: CI
 
+# Samo provere. Objavljuje Cloudflare Pages, koji prati `main` (docs/DEPLOY.md).
+
 on:
   push:
-    branches: [dev, prod]
+    branches: [main]
   pull_request:
-    branches: [dev, prod]
+    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -56,90 +58,3 @@ jobs:
           name: playwright-report-${{ matrix.shard }}
           path: test-results
           retention-days: 7
-
-  # Image se gradi OVDE, nikad na VPS-u, i pokreće pre objave. Na push u dev/prod ide na GHCR
-  # sa tagom grane (`:dev`, `:prod`) i `sha-…`; Coolify povlači `:prod` (infra/DEPLOY.md).
-  image:
-    runs-on: ubuntu-latest
-    needs: [check, e2e]
-    timeout-minutes: 20
-    permissions:
-      contents: read
-      packages: write
-    steps:
-      - uses: actions/checkout@v5
-      - uses: docker/setup-buildx-action@v3
-
-      - uses: docker/login-action@v3
-        if: github.event_name == 'push'
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-
-      - id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ghcr.io/${{ github.repository }}
-          tags: |
-            type=ref,event=branch
-            type=sha,prefix=sha-
-
-      - uses: docker/build-push-action@v6
-        with:
-          context: .
-          platforms: linux/amd64
-          load: true
-          tags: cloudsheep:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      # e2e ide kroz `scripts/serve.mjs`, pa se nginx proverava ovde.
-      - name: Smoke test image-a
-        run: |
-          docker run -d --name app --memory=64m -p 3000:3000 cloudsheep:ci
-          for i in $(seq 1 20); do curl -fsS localhost:3000/api/health && break; sleep 1; done
-          expect() {
-            code=$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "${@:3}" "http://localhost:3000$1")
-            echo "$1 → $code"
-            [ "$code" = "$2" ] || { echo "::error::$1: očekivano '$2', dobijeno '$code'"; docker logs app; exit 1; }
-          }
-          for path in / /sr /projects /sr/tools/chmod /contact /sitemap.xml /robots.txt /manifest.webmanifest; do
-            expect "$path" "200 "
-          done
-          expect /nema-me "404 "
-          expect /projects/ "301 http://localhost:3000/projects"
-          expect /uses "301 http://localhost:3000/#stack"
-          expect / "301 https://cloudsheep.dev/" -H 'Host: admin.cloudsheep.dev'
-          curl -sI -H 'Accept-Encoding: gzip' localhost:3000/ | tee headers.txt
-          grep -qi 'content-encoding: gzip' headers.txt
-          grep -qi 'content-security-policy' headers.txt
-
-      - uses: docker/build-push-action@v6
-        if: github.event_name == 'push'
-        with:
-          context: .
-          platforms: linux/amd64
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-
-  # Produkcija: posle novog `:prod` image-a Coolify ga povlači i restartuje. Bez secrets-a
-  # COOLIFY_WEBHOOK i COOLIFY_TOKEN korak se preskače, a deploy se pokreće ručno.
-  deploy:
-    runs-on: ubuntu-latest
-    needs: image
-    if: github.event_name == 'push' && github.ref == 'refs/heads/prod'
-    environment: production
-    steps:
-      - name: Coolify deploy
-        env:
-          COOLIFY_WEBHOOK: ${{ secrets.COOLIFY_WEBHOOK }}
-          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
-        run: |
-          if [ -z "$COOLIFY_WEBHOOK" ] || [ -z "$COOLIFY_TOKEN" ]; then
-            echo "::notice::COOLIFY_WEBHOOK/COOLIFY_TOKEN nisu postavljeni — deploy pokreni ručno u Coolify-ju."
-            exit 0
-          fi
-          curl --fail --silent --show-error -H "Authorization: Bearer $COOLIFY_TOKEN" "$COOLIFY_WEBHOOK"

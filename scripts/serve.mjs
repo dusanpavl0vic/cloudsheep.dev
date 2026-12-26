@@ -1,6 +1,6 @@
-// Lokalni server za `out/`. Ponaša se kao `infra/nginx.conf`: čiste adrese, kompresija, pravi 404.
+// Lokalni server za `out/`. Čita iste `_redirects` i `_headers` kao Cloudflare Pages.
 import { createReadStream } from 'node:fs'
-import { stat } from 'node:fs/promises'
+import { readFile, stat } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, join, normalize, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -31,7 +31,22 @@ const COMPRESSED = new Set([
   '.webmanifest',
   '.svg',
 ])
-const REDIRECTS = { '/uses': '/#stack', '/sr/uses': '/sr#stack' }
+const readRules = (name) => readFile(join(ROOT, name), 'utf8')
+/** `/stara /nova 301` → { '/stara': '/nova' } */
+const REDIRECTS = Object.fromEntries(
+  (await readRules('_redirects'))
+    .trim()
+    .split('\n')
+    .map((line) => line.split(/\s+/)),
+)
+/** Samo prvi blok (`/*`): zaglavlja koja važe za sve stranice. */
+const HEADERS = Object.fromEntries(
+  (await readRules('_headers'))
+    .split('\n\n')[0]
+    .split('\n')
+    .slice(1)
+    .map((line) => line.trim().split(/:\s(.*)/s)),
+)
 
 const isFile = async (path) => (await stat(path).catch(() => null))?.isFile() ?? false
 
@@ -51,7 +66,6 @@ const handle = async (request, response) => {
   } catch {
     return response.writeHead(400).end()
   }
-  if (pathname === '/api/health') return response.writeHead(200).end('ok')
   const target =
     REDIRECTS[pathname] ??
     (/^\/[^/].*\/$/.test(pathname) ? pathname.slice(0, -1) + url.search : null)
@@ -67,7 +81,7 @@ const handle = async (request, response) => {
     'cache-control': pathname.startsWith('/_next/static/')
       ? 'public, max-age=31536000, immutable'
       : 'no-cache',
-    'x-content-type-options': 'nosniff',
+    ...HEADERS,
     ...(gzip && { 'content-encoding': 'gzip', vary: 'accept-encoding' }),
   })
   const body = createReadStream(path)

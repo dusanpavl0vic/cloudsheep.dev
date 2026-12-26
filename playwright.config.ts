@@ -20,7 +20,7 @@ export default defineConfig({
   webServer: {
     command: 'node scripts/serve.mjs',
     env: { PORT: String(PORT) },
-    url: `http://localhost:${PORT}/api/health`,
+    url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
   },
 })
