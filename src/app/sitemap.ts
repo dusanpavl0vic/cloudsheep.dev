@@ -1,41 +1,35 @@
 import type { MetadataRoute } from 'next'
+import { NOTES } from '@/content/notes'
+import { PROJECTS } from '@/content/projects'
+import { CALCULATORS } from '@/features/calculators'
+import { HTML_LANG, LOCALES, localeHref, type Locale } from '@/i18n/config'
+import { notePath, projectPath, ROUTES, SITE, toolPath } from '@/lib/site'
 
-import { DEFAULT_LOCALE } from '@/constants/i18n'
-import { noteHref, projectHref, ROUTES } from '@/constants/routes'
-import { absoluteUrl, localizedPath } from '@/helpers/seo'
-import { listNoteSlugs } from '@/server/services/notes'
-import { listProjectSlugs } from '@/server/services/projects'
+export const dynamic = 'force-static'
 
-/**
- * Renderuje se po zahtevu, ne pri build-u: inače bi se zamrznuo u trenutku deploy-a (novi
- * projekat ne bi ušao do sledećeg build-a), a CI build nema bazu. Podaci su keširani po tagu.
- */
-export const dynamic = 'force-dynamic'
+const PATHS = [
+  ROUTES.home,
+  ROUTES.projects,
+  ROUTES.tools,
+  ROUTES.notes,
+  ROUTES.contact,
+  ...PROJECTS.map(({ slug }) => projectPath(slug)),
+  ...CALCULATORS.map(({ slug }) => toolPath(slug)),
+  ...NOTES.map(({ slug }) => notePath(slug)),
+]
 
-/**
- * Sitemap iz baze, samo engleske adrese — u pretrazi je samo engleski (ADR 0012, dopuna);
- * `/sr` stranice su `noindex`. Nov projekat ili beleška ulaze bez rebuild-a (docs/11 §2).
- */
-const sitemap = async (): Promise<MetadataRoute.Sitemap> => {
-  const [projects, notes] = await Promise.all([listProjectSlugs(), listNoteSlugs()])
+const absolute = (locale: Locale, path: string) => `${SITE.url}${localeHref(locale, path)}`
 
-  const page = (path: string, lastModified?: string, priority = 0.7): MetadataRoute.Sitemap => [
-    {
-      url: absoluteUrl(localizedPath(path, DEFAULT_LOCALE)),
-      ...(lastModified ? { lastModified } : {}),
-      priority,
-    },
-  ]
-
-  return [
-    ...page(ROUTES.HOME, undefined, 1),
-    ...page(ROUTES.PROJECTS, undefined, 0.9),
-    // Prazna lista beleški nije u indeksu (`noindex` na stranici), pa ni u sitemap-u
-    ...(notes.length > 0 ? page(ROUTES.NOTES, undefined, 0.8) : []),
-    ...page(ROUTES.CONTACT, undefined, 0.8),
-    ...projects.flatMap((p) => page(projectHref(p.slug), p.updatedAt, 0.8)),
-    ...notes.flatMap((n) => page(noteHref(n.slug), n.updatedAt, 0.6)),
-  ]
-}
+const sitemap = (): MetadataRoute.Sitemap =>
+  PATHS.flatMap((path) =>
+    LOCALES.map((locale) => ({
+      url: absolute(locale, path),
+      alternates: {
+        languages: Object.fromEntries(
+          LOCALES.map((item) => [HTML_LANG[item], absolute(item, path)]),
+        ),
+      },
+    })),
+  )
 
 export default sitemap

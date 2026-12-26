@@ -1,0 +1,1 @@
+export { SystemDiagram } from './SystemDiagram'

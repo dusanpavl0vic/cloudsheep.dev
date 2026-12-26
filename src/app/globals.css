@@ -1,0 +1,393 @@
+@import 'tailwindcss';
+
+/* ── Tokeni: boje, fontovi i prelomne tačke iz CloudSheep v6 dizajna ─────────── */
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 480px;
+  --breakpoint-md: 760px;
+  --breakpoint-nav: 940px;
+  --breakpoint-lg: 1040px;
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+  --color-bg: #f6f9fe;
+  --color-card: #ffffff;
+  --color-mute: #e3f2fd;
+  --color-line: #d6e6f7;
+  --color-line-2: #b5d2f0;
+  --color-hd: #0a1f44;
+  --color-ink: #0d47a1;
+  --color-tx-2: #2f5a99;
+  --color-tx-3: #4c6b98;
+  --color-pri: #0d47a1;
+  --color-acc: #1565c0;
+  --color-blue: #2196f3;
+  --color-sky: #90caf9;
+  --color-plate: #bbdefb;
+  --color-night: #04122c;
+  --color-navy: #071d45;
+  --color-navy-deep: #061634;
+  --color-navy-up: #0b2754;
+  --color-on-navy: #b9d8f6;
+  --color-on-navy-dim: #90b4dd;
+  --color-on-navy-line: rgb(144 202 249 / 0.18);
+  --color-ok: #17753a;
+  --color-ok-dark: #81c995;
+  --color-warn: #8f5600;
+  --color-err: #c5221f;
+
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-chakra), var(--font-plex), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius-*: initial;
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0, 1);
+}
+
+/* ── Ritam stranice: svaki razmak između sekcija i blokova dolazi odavde ─────── */
+:root {
+  --page-max: 1240px;
+  --page-gutter: clamp(20px, 4vw, 40px);
+  --space-section: clamp(72px, 9vw, 128px);
+  --space-block: clamp(28px, 3vw, 40px);
+  --space-card: clamp(20px, 2.6vw, 32px);
+  --header-h: 68px;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 16px);
+    scrollbar-gutter: stable;
+    background: var(--color-bg);
+  }
+  body {
+    background: var(--color-bg);
+    color: var(--color-tx-2);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  html:has(#mobile-menu:popover-open) {
+    overflow: hidden;
+  }
+  h1,
+  h2,
+  h3 {
+    color: var(--color-hd);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-sky);
+    color: var(--color-night);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-blue);
+    outline-offset: 3px;
+  }
+}
+
+/* ── Raspored ────────────────────────────────────────────────────────────────── */
+@utility page-container {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-gutter);
+}
+@utility pt-section {
+  padding-top: var(--space-section);
+}
+@utility mt-section {
+  margin-top: var(--space-section);
+}
+@utility py-section {
+  padding-block: var(--space-section);
+}
+@utility pt-page {
+  padding-top: clamp(40px, 6vw, 80px);
+}
+@utility mt-block {
+  margin-top: var(--space-block);
+}
+@utility gap-block {
+  gap: var(--space-block);
+}
+@utility p-card {
+  padding: var(--space-card);
+}
+@utility scrollbar-none {
+  scrollbar-width: none;
+}
+
+/* ── Tipografija ─────────────────────────────────────────────────────────────── */
+@utility text-hero {
+  font-size: clamp(38px, 3.4vw + 22px, 80px);
+  line-height: 1.03;
+  letter-spacing: -0.018em;
+}
+@utility text-h1 {
+  font-size: clamp(36px, 3vw + 20px, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.016em;
+}
+@utility text-h2 {
+  font-size: clamp(30px, 2.2vw + 18px, 48px);
+  line-height: 1.08;
+  letter-spacing: -0.014em;
+}
+@utility text-h3 {
+  font-size: clamp(24px, 1.2vw + 17px, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+@utility text-lead {
+  font-size: clamp(17px, 0.3vw + 16px, 19px);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+@utility text-eyebrow {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ── „Offset plate": okvir od 1px i puna ploča pomerena gore-desno ───────────── */
+@utility plate {
+  --plate-color: var(--color-sky);
+  --plate-frame: var(--color-pri);
+  --plate-offset: 6px;
+  border: 1px solid var(--plate-frame);
+  background: linear-gradient(var(--plate-color), var(--plate-color)) 100% 0 /
+    calc(100% - var(--plate-offset) + 1px) calc(100% - var(--plate-offset) + 1px) no-repeat;
+  box-shadow: var(--plate-offset) calc(var(--plate-offset) * -1) 0 var(--plate-color);
+  transition:
+    background-size 0.3s var(--ease-out-soft),
+    box-shadow 0.3s var(--ease-out-soft),
+    border-color 0.3s;
+}
+@utility plate-soft {
+  --plate-color: var(--color-mute);
+  --plate-frame: var(--color-line-2);
+}
+@utility plate-dark {
+  --plate-color: var(--color-blue);
+  --plate-frame: var(--color-sky);
+}
+@utility plate-ghost {
+  --plate-color: rgb(144 202 249 / 0.16);
+  --plate-frame: rgb(144 202 249 / 0.55);
+}
+@utility plate-sm {
+  --plate-offset: 4px;
+}
+@utility plate-press {
+  &:hover,
+  &:active {
+    background-size: 100% 100%;
+    box-shadow: 0 0 0 var(--plate-color);
+  }
+}
+@utility lift {
+  transition:
+    box-shadow 0.3s var(--ease-out-soft),
+    border-color 0.3s;
+  &:hover {
+    border-color: var(--color-pri);
+    box-shadow: 8px -8px 0 var(--color-plate);
+  }
+}
+@utility frame-outline {
+  box-shadow:
+    -10px 10px 0 -1px var(--color-bg),
+    -10px 10px 0 0 var(--color-line-2);
+}
+@utility frame-outline-dark {
+  box-shadow:
+    -10px 10px 0 -1px var(--color-navy-deep),
+    -10px 10px 0 0 rgb(144 202 249 / 0.4);
+}
+@utility dot-grid {
+  background-image: radial-gradient(var(--dot-color, var(--color-line-2)) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* ── Animacije: sve su CSS, pa ne troše JavaScript ni glavnu nit ─────────────── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes packet {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(17px);
+  }
+}
+@keyframes tick {
+  to {
+    transform: translateX(0.01px);
+  }
+}
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@keyframes bar {
+  50% {
+    transform: scaleY(0.72);
+  }
+}
+@keyframes scope {
+  to {
+    transform: translateX(-80px);
+  }
+}
+@keyframes header-line {
+  to {
+    box-shadow: 0 1px 0 var(--color-line);
+  }
+}
+
+@utility animate-float {
+  animation: float 5.6s ease-in-out infinite;
+}
+@utility animate-swap {
+  animation: swap-in 0.38s var(--ease-out-soft);
+}
+@utility animate-packet {
+  animation: packet 1.4s linear infinite;
+}
+@utility animate-draw {
+  stroke-dasharray: 1;
+  animation: draw 1.6s cubic-bezier(0.3, 0.6, 0, 1) both;
+}
+
+/* Pojavljivanje pri skrolu. Pregledač bez podrške prikazuje sadržaj odmah. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry min(320px, 90%);
+    }
+  }
+}
+@utility scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  @supports (animation-timeline: scroll()) {
+    transform: none;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@utility header-elevate {
+  @supports (animation-timeline: scroll()) {
+    animation: header-line linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media print {
+  * {
+    animation: none !important;
+  }
+}
+
+/* FAQ: <details> se otvara glatko tamo gde pregledač ume da animira visinu `auto`. */
+@supports (interpolate-size: allow-keywords) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+    &::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.35s var(--ease-out-soft),
+        content-visibility 0.35s allow-discrete;
+    }
+    &[open]::details-content {
+      height: auto;
+    }
+  }
+}
+@utility reveal-bar {
+  transform-origin: left;
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 100% cover 45%;
+    }
+  }
+}
+
+/* Polja za unos dele visinu i ploču sa dugmadima. */
+@utility field-control {
+  min-height: 48px;
+  padding-inline: 14px;
+  border: 1px solid var(--color-line-2);
+  background: var(--color-card);
+  color: var(--color-hd);
+  font-size: 16px;
+  box-shadow: 4px -4px 0 var(--color-mute);
+  transition:
+    box-shadow 0.3s var(--ease-out-soft),
+    border-color 0.3s;
+  &:focus {
+    border-color: var(--color-pri);
+    box-shadow: 6px -6px 0 var(--color-sky);
+    outline: none;
+  }
+  &[aria-invalid='true'] {
+    border-color: var(--color-err);
+  }
+}

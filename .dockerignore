@@ -1,29 +1,19 @@
-# Build kontekst: samo ono što image gradi. node_modules sa host-a je pogrešna platforma
-# za Alpine i pravi image od nekoliko stotina MB.
+# Build kontekst: samo ono što image gradi.
 **/node_modules
 .next
-dist
-coverage
+out
 playwright-report
 test-results
-uploads
-.test-uploads
+.lighthouseci
 *.tsbuildinfo
 **/*.log
 **/.DS_Store
-*.tmp.mjs
-*.tmp.cjs
-
 .env
 .env.*
-!.env.example
-
 .git
 .github
 .husky
 .claude
-.swc
-docs
+ucenje
 e2e
 **/*.test.ts
-**/*.test.tsx

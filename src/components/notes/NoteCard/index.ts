@@ -1,1 +1,1 @@
-export { default } from './NoteCard'
+export { NoteCard, NoteMeta } from './NoteCard'

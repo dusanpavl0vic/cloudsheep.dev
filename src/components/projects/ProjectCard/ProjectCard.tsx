@@ -1,49 +1,56 @@
-import { useTranslations } from 'next-intl'
-
-import Tag from '@/components/data-display/Tag'
-import Cover from '@/components/media/Cover'
-import { EFFECT_ATTRS } from '@/constants/effects'
-import { projectHref } from '@/constants/routes'
-import type { ProjectSummary } from '@/types/project'
-
-import { Body, Meta, Root, Summary, Tags, Title, TitleLink } from './ProjectCard.styles'
+import Link from 'next/link'
+import { Tag } from '@/components/ui/Tag'
+import { TechIcon, TechTile } from '@/components/ui/TechIcon'
+import type { Project } from '@/content/projects'
+import { getDictionary, localeHref, type Locale } from '@/i18n'
+import { projectPath } from '@/lib/site'
+import { styles } from './ProjectCard.styles'
 
 interface ProjectCardProps {
-  project: ProjectSummary
-  /** Prve kartice su iznad fold-a — slika se ne učitava lenjo. */
-  eager?: boolean
+  project: Project
+  locale: Locale
 }
 
-/** Kartica u listi projekata: slika, kategorija · godina, naslov (link), sažetak, stack. */
-const ProjectCard = ({ project, eager = false }: ProjectCardProps) => {
-  const t = useTranslations('projects')
-
+export const ProjectCard = ({ project, locale }: ProjectCardProps) => {
+  const { projects: t, common } = getDictionary(locale)
+  const copy = project.copy[locale]
   return (
-    <Root {...{ [EFFECT_ATTRS.reveal]: '' }}>
-      <Cover image={project.cover} fallbackAlt={t('coverAlt', { title: project.title })} eager={eager} />
-      <Body>
-        <Meta>
-          <span>{project.tagline || t(`categories.${project.category}`)}</span>
-          <span>{project.year}</span>
-        </Meta>
-        <Title>
-          <TitleLink href={projectHref(project.slug)}>{project.title}</TitleLink>
-        </Title>
-        <Summary>{project.description}</Summary>
-        {project.technologies.length > 0 && (
-          <Tags>
-            {project.technologies.map((tech) => (
-              <li key={tech.id}>
-                <Tag variant="soft" iconUrl={tech.logoUrl}>
-                  {tech.label}
-                </Tag>
-              </li>
+    <Link href={localeHref(locale, projectPath(project.slug))} className={styles.root}>
+      <span className={styles.copy}>
+        <span className={styles.head}>
+          <Tag>{copy.category}</Tag>
+          <span className={styles.meta}>
+            {copy.context} · {project.year}
+          </span>
+        </span>
+        <h2 className={styles.title}>{project.name}</h2>
+        <span className={styles.text}>{copy.short}</span>
+        <span className={styles.foot}>
+          <span className={styles.tech}>
+            {project.stack.map((id) => (
+              <TechTile key={id} id={id} size={15} />
             ))}
-          </Tags>
-        )}
-      </Body>
-    </Root>
+          </span>
+          <span className={styles.more}>
+            {common.caseStudy} <span aria-hidden="true">→</span>
+          </span>
+        </span>
+      </span>
+      <span className={styles.system} aria-hidden="true">
+        <span className={styles.meta}>
+          {t.system} · {project.bus}
+        </span>
+        <span className={styles.nodes}>
+          {copy.nodes.map((node) => (
+            <span key={node.name} className={styles.node}>
+              <span className={styles.nodeIcon}>
+                <TechIcon id={node.tech} size={22} />
+              </span>
+              <span className={styles.nodeName}>{node.name}</span>
+            </span>
+          ))}
+        </span>
+      </span>
+    </Link>
   )
 }
-
-export default ProjectCard

@@ -1,81 +1,73 @@
-'use client'
+import Link from 'next/link'
+import { ButtonLink } from '@/components/ui/Button'
+import { Logo } from '@/components/ui/Logo'
+import { LanguageSwitch } from '@/components/layout/LanguageSwitch'
+import { MainNav, type NavItem } from '@/components/layout/MainNav'
+import { MobileMenu } from '@/components/layout/MobileMenu'
+import { getDictionary, localeHref, type Locale } from '@/i18n'
+import { ROUTES } from '@/lib/site'
+import { ServicesPanel, WorkPanel } from './Header.panels'
+import { styles } from './Header.styles'
 
-import { useTranslations } from 'next-intl'
+export const Header = ({ locale }: { locale: Locale }) => {
+  const { nav, common } = getDictionary(locale)
+  const to = (path: string) => localeHref(locale, path)
 
-import Button from '@/components/buttons/Button'
-import IconButton from '@/components/buttons/IconButton'
-import ThemeToggle from '@/components/buttons/ThemeToggle'
-import Logo from '@/components/foundations/Logo'
-import LanguageSwitch from '@/components/navigation/LanguageSwitch'
-import ScrollProgress from '@/components/navigation/ScrollProgress'
-import { MODALS } from '@/constants/modals'
-import { ROUTES } from '@/constants/routes'
-import { useMainNav } from '@/hooks/navigation'
-import { useThemeToggle } from '@/hooks/preferences'
-import { useModal } from '@/hooks/useModal'
-
-import {
-  Actions,
-  Bar,
-  BelowWide,
-  HomeLink,
-  Nav,
-  NavLink,
-  OnTablet,
-  OnWide,
-  Root,
-} from './Header.styles'
-
-/** Plutajući stakleni header javnog sajta (dizajn): navigacija, jezik, tema, CTA, napredak. */
-const Header = () => {
-  const t = useTranslations()
-  const { links } = useMainNav()
-  const { isDark, toggle } = useThemeToggle()
-  const mobileNav = useModal(MODALS.MOBILE_NAV)
+  const items: NavItem[] = [
+    { id: 'studio', label: nav.studio, href: to(ROUTES.studio) },
+    {
+      id: 'services',
+      label: nav.services,
+      href: to(ROUTES.services),
+      panel: <ServicesPanel locale={locale} />,
+    },
+    {
+      id: 'work',
+      label: nav.work,
+      href: to(ROUTES.projects),
+      panel: <WorkPanel locale={locale} />,
+    },
+    { id: 'tools', label: nav.tools, href: to(ROUTES.tools) },
+    { id: 'notes', label: nav.notes, href: to(ROUTES.notes) },
+    { id: 'contact', label: nav.contact, href: to(ROUTES.contact) },
+  ]
+  const home = (
+    <Link href={to(ROUTES.home)} className={styles.logo}>
+      <Logo />
+    </Link>
+  )
 
   return (
-    <Root>
-      <Bar>
-        <HomeLink href={ROUTES.HOME} aria-label={t('nav.home')}>
-          <Logo animated />
-        </HomeLink>
-
-        <Nav aria-label={t('nav.label')}>
-          {links.map((link) => (
-            <NavLink
-              key={link.key}
-              href={link.href}
-              $active={link.isActive}
-              aria-current={link.isActive ? 'location' : undefined}
-            >
-              {t(`nav.${link.key}`)}
-            </NavLink>
-          ))}
-        </Nav>
-
-        <Actions>
-          <OnWide>
-            <LanguageSwitch />
-          </OnWide>
-          <ThemeToggle
-            isDark={isDark}
-            onToggle={toggle}
-            label={t(isDark ? 'theme.toLight' : 'theme.toDark')}
+    <header className={styles.root}>
+      <div className={styles.progress} aria-hidden="true" />
+      <div className={styles.inner}>
+        {home}
+        <MainNav label={nav.label} items={items} />
+        <div className={styles.actions}>
+          <div className={styles.language}>
+            <LanguageSwitch locale={locale} label={common.language} />
+          </div>
+          <div className={styles.cta}>
+            <ButtonLink href={to(ROUTES.contact)} size="sm">
+              {common.startProject}
+            </ButtonLink>
+          </div>
+          <MobileMenu
+            items={items.map(({ label, href }) => ({ label, href }))}
+            openLabel={nav.openMenu}
+            closeLabel={nav.closeMenu}
+            logo={<Logo />}
+            footer={
+              <>
+                <LanguageSwitch locale={locale} label={common.language} />
+                <ButtonLink href={to(ROUTES.contact)} className={styles.menuCta}>
+                  {common.startProject}
+                </ButtonLink>
+              </>
+            }
           />
-          <OnTablet>
-            <Button href={ROUTES.CONTACT} size="s" iconRight="arrowRight">
-              {t('common.primaryCta')}
-            </Button>
-          </OnTablet>
-          <BelowWide>
-            <IconButton icon="menu" label={t('nav.openMenu')} onClick={() => mobileNav.open()} />
-          </BelowWide>
-        </Actions>
-
-        <ScrollProgress />
-      </Bar>
-    </Root>
+        </div>
+      </div>
+    </header>
   )
 }
-
-export default Header

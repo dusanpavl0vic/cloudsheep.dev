@@ -1,13 +1,11 @@
 node_modules
 .next
-coverage
+out
 pnpm-lock.yaml
 playwright-report
 test-results
 .lighthouseci
-prisma/migrations
 public
-docs/adr/0000-initial-spec.md
-# Stari kod do brisanja u fazi F6
-apps
-packages
+ucenje
+.claude
+infra/SERVER-SETUP.md
