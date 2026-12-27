@@ -7,8 +7,10 @@ export const styles = {
   fields: 'mt-5 grid gap-x-5 gap-y-5 sm:grid-cols-2',
   field: 'flex flex-col justify-end gap-2 text-[14.5px] font-semibold text-hd',
   controlWrap: 'relative block',
-  control: 'field-control w-full pr-16 font-normal',
-  unit: 'pointer-events-none absolute inset-y-0 right-3.5 flex items-center font-mono text-[13px] font-normal text-tx-3',
+  control: 'field-control w-full font-normal',
+  select: 'field-select',
+  withUnit: 'pr-16',
+  unit: 'pointer-events-none absolute inset-y-0 right-4 flex items-center font-mono text-[13px] font-normal text-tx-3',
   results: 'frame-outline p-card bg-navy text-on-navy',
   resultsHeading: 'text-eyebrow font-sans text-sky',
   result:

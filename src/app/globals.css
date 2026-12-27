@@ -373,9 +373,9 @@
 /* Polja za unos dele visinu i ploču sa dugmadima. */
 @utility field-control {
   min-height: 48px;
-  padding-inline: 14px;
+  padding-inline: 16px;
   border: 1px solid var(--color-line-2);
-  background: var(--color-card);
+  background-color: var(--color-card);
   color: var(--color-hd);
   font-size: 16px;
   box-shadow: 4px -4px 0 var(--color-mute);
@@ -390,4 +390,24 @@
   &[aria-invalid='true'] {
     border-color: var(--color-err);
   }
+  /* Strelice za broj su ispod jedinice mere, a vrednost se svakako kuca. */
+  &[type='number'] {
+    appearance: textfield;
+  }
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+  }
+}
+
+/* Pregledač svoju strelicu lepi uz ivicu i ne poštuje padding, pa crtamo svoju. */
+@utility field-select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230d47a1' stroke-width='2'%3E%3Cpath d='m3 6 5 5 5-5'/%3E%3C/svg%3E");
+  background-position: right 16px center;
+  background-size: 14px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  text-overflow: ellipsis;
 }

@@ -1,4 +1,5 @@
 import type { Field } from '@/features/calculators'
+import { cx } from '@/lib/cx'
 import { styles } from './Calculator.styles'
 
 interface CalculatorFieldProps {
@@ -16,12 +17,16 @@ export const CalculatorField = ({
   invalid,
   onChange,
 }: CalculatorFieldProps) => {
-  const shared = { name: field.id, value, className: styles.control } as const
+  const shared = { name: field.id, value } as const
   return (
     <label className={styles.field}>
       {label}
       {field.options ? (
-        <select {...shared} onChange={(event) => onChange(event.target.value)}>
+        <select
+          {...shared}
+          className={cx(styles.control, styles.select)}
+          onChange={(event) => onChange(event.target.value)}
+        >
           {field.options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
@@ -32,6 +37,7 @@ export const CalculatorField = ({
         <span className={styles.controlWrap}>
           <input
             {...shared}
+            className={cx(styles.control, field.unit && styles.withUnit)}
             type="number"
             step={field.integer ? 1 : 'any'}
             inputMode={field.min === undefined ? undefined : 'decimal'}
