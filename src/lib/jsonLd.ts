@@ -13,42 +13,26 @@ const OWNER = {
   sameAs: [SITE.github, SITE.linkedin],
 }
 
-export const studioJsonLd = (locale: Locale, description: string) => ({
+export const personJsonLd = (locale: Locale, description: string) => ({
   '@context': CONTEXT,
   '@graph': [
     {
-      '@type': 'ProfessionalService',
-      '@id': `${SITE.url}/#studio`,
-      name: SITE.name,
-      url: SITE.url,
+      ...OWNER,
+      '@id': `${SITE.url}/#person`,
       email: SITE.email,
-      description,
-      image: `${SITE.url}/og.png`,
-      founder: OWNER,
       address: { '@type': 'PostalAddress', addressLocality: 'Niš', addressCountry: 'RS' },
-      areaServed: 'Worldwide',
       knowsLanguage: ['en', 'sr'],
-      sameAs: [SITE.github, SITE.linkedin],
     },
     {
       '@type': 'WebSite',
       '@id': `${SITE.url}/#website`,
       name: SITE.name,
+      description,
       url: absolute(locale, '/'),
       inLanguage: HTML_LANG[locale],
-      publisher: { '@id': `${SITE.url}/#studio` },
+      publisher: { '@id': `${SITE.url}/#person` },
     },
   ],
-})
-
-export const faqJsonLd = (items: readonly { q: string; a: string }[]) => ({
-  '@context': CONTEXT,
-  '@type': 'FAQPage',
-  mainEntity: items.map(({ q, a }) => ({
-    '@type': 'Question',
-    name: q,
-    acceptedAnswer: { '@type': 'Answer', text: a },
-  })),
 })
 
 export const projectJsonLd = (project: Project, locale: Locale) => ({

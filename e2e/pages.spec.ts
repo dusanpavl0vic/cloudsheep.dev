@@ -46,3 +46,13 @@ for (const path of PATHS) {
     expect(problems).toEqual([])
   })
 }
+
+/** Poluprovidan tekst usred animacije obara kontrast u Lighthouse-u, pa `reveal` sme samo da pomera. */
+test('sadržaj je neprovidan i pre nego što se doskroluje do njega', async ({ page }) => {
+  await page.goto('/')
+  const opacities = await page
+    .locator('.reveal')
+    .evaluateAll((elements) => elements.map((element) => getComputedStyle(element).opacity))
+  expect(opacities.length).toBeGreaterThan(5)
+  expect(new Set(opacities)).toEqual(new Set(['1']))
+})

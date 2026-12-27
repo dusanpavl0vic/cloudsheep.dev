@@ -223,7 +223,6 @@
 /* ── Animacije: sve su CSS, pa ne troše JavaScript ni glavnu nit ─────────────── */
 @keyframes rise {
   from {
-    opacity: 0;
     transform: translateY(26px);
   }
 }
@@ -263,7 +262,6 @@
 }
 @keyframes swap-in {
   from {
-    opacity: 0;
     transform: translateY(8px);
   }
 }
@@ -297,7 +295,7 @@
   animation: draw 1.6s cubic-bezier(0.3, 0.6, 0, 1) both;
 }
 
-/* Pojavljivanje pri skrolu. Pregledač bez podrške prikazuje sadržaj odmah. */
+/* Pojavljivanje pri skrolu je samo pomeraj: poluprovidan tekst obara kontrast. Pregledač bez podrške prikazuje sadržaj odmah. */
 @utility reveal {
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
@@ -343,22 +341,6 @@
   }
 }
 
-/* FAQ: <details> se otvara glatko tamo gde pregledač ume da animira visinu `auto`. */
-@supports (interpolate-size: allow-keywords) {
-  .faq-item {
-    interpolate-size: allow-keywords;
-    &::details-content {
-      height: 0;
-      overflow: clip;
-      transition:
-        height 0.35s var(--ease-out-soft),
-        content-visibility 0.35s allow-discrete;
-    }
-    &[open]::details-content {
-      height: auto;
-    }
-  }
-}
 @utility reveal-bar {
   transform-origin: left;
   @supports (animation-timeline: view()) {

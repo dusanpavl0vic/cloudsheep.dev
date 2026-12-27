@@ -11,9 +11,8 @@ export const SITE = {
 
 export const ROUTES = {
   home: '/',
-  studio: '/#studio',
-  services: '/#services',
-  faq: '/#faq',
+  about: '/#about',
+  areas: '/#areas',
   stack: '/#stack',
   projects: '/projects',
   tools: '/tools',

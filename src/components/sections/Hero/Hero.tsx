@@ -16,9 +16,9 @@ export const Hero = ({ locale }: { locale: Locale }) => {
         </h1>
         <p className={styles.lead}>{hero.lead}</p>
         <div className={styles.actions}>
-          <ButtonLink href={localeHref(locale, ROUTES.contact)}>{common.startProject}</ButtonLink>
-          <ButtonLink href={localeHref(locale, ROUTES.projects)} variant="secondary">
-            {common.viewWork}
+          <ButtonLink href={localeHref(locale, ROUTES.projects)}>{common.viewWork}</ButtonLink>
+          <ButtonLink href={localeHref(locale, ROUTES.notes)} variant="secondary">
+            {common.readNotes}
           </ButtonLink>
         </div>
         <ul className={styles.points}>

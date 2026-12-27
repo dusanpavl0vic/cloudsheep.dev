@@ -38,7 +38,7 @@ export const SystemDiagram = ({ project, locale }: SystemDiagramProps) => {
         ))}
       </ol>
       <p className={styles.bus}>
-        {work.connection} → {project.bus}
+        {work.connection}: {project.bus}
       </p>
     </div>
   )

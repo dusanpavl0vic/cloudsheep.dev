@@ -85,7 +85,7 @@ export const NOTES: readonly Note[] = [
         title: 'One docker compose for the whole system',
         lead: 'Why a project should start with a single command that brings everything up.',
         body: [
-          'A new developer, a reviewer or a client should be able to run the product with one command. That is the rule, and docker compose is how it holds.',
+          'A new developer or a reviewer should be able to run the project with one command. That is the rule, and docker compose is how it holds.',
           'Databases, brokers and services all live in one file, with health checks so services wait for what they need.',
         ],
       },
@@ -94,7 +94,7 @@ export const NOTES: readonly Note[] = [
         title: 'Jedan docker compose za ceo sistem',
         lead: 'Zašto projekat treba da se pokrene jednom komandom koja podiže sve.',
         body: [
-          'Nov programer, recenzent ili klijent treba da pokrene proizvod jednom komandom. To je pravilo, a docker compose ga čini mogućim.',
+          'Nov programer ili recenzent treba da pokrene projekat jednom komandom. To je pravilo, a docker compose ga čini mogućim.',
           'Baze, brokeri i servisi su u jednom fajlu, sa proverama spremnosti, pa servisi čekaju ono što im treba.',
         ],
       },
@@ -137,7 +137,7 @@ export const NOTES: readonly Note[] = [
         title: 'Why projects should ship to staging weekly',
         lead: 'A working link every week beats a status report every week.',
         body: [
-          'Each week ends with a new build on a staging link. Clients click through the real thing instead of reading about it.',
+          'Each week ends with a new build on a staging link. Anyone can click through the real thing instead of reading about it.',
           'Small releases keep risk small, and feedback arrives while changes are still cheap.',
         ],
       },
@@ -146,7 +146,7 @@ export const NOTES: readonly Note[] = [
         title: 'Zašto projekat treba da ide na staging svake nedelje',
         lead: 'Link koji radi svake nedelje vredi više od nedeljnog izveštaja.',
         body: [
-          'Svaka nedelja se završava novom verzijom na staging linku. Klijent isproba pravu stvar umesto da čita o njoj.',
+          'Svaka nedelja se završava novom verzijom na staging linku. Svako može da isproba pravu stvar umesto da čita o njoj.',
           'Mala izdanja drže rizik malim, a povratna informacija stiže dok su izmene još jeftine.',
         ],
       },

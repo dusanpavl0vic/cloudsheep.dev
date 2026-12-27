@@ -10,7 +10,8 @@ export const styles = {
   featuredMeta: 'font-mono text-[12.5px] text-on-navy',
   featuredTitle: 'relative text-[clamp(27px,1.6vw+17px,40px)] leading-[1.1] text-white',
   featuredLead: 'relative max-w-[460px] text-[16px] text-on-navy',
-  featuredLink: 'relative mt-auto pt-4 text-[15px] font-semibold text-sky',
+  featuredLink:
+    'relative flex items-center gap-1.5 mt-auto pt-4 text-[15px] font-semibold text-sky',
   rows: 'flex flex-col border-t border-line',
   rowItem: 'flex-1 border-b border-line',
   row: 'group/row flex h-full items-center justify-between gap-5 bg-[linear-gradient(var(--color-mute),var(--color-mute))] bg-[length:0%_100%] bg-no-repeat px-2 py-5 text-hd transition-[background-size,padding] duration-500 ease-(--ease-out-soft) hover:bg-[length:100%_100%] hover:pl-5',

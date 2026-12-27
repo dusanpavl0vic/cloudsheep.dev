@@ -7,11 +7,10 @@ import { TextLink } from '@/components/ui/TextLink'
 import { DISCIPLINES } from '@/content/disciplines'
 import { getDictionary, localeHref, type Locale } from '@/i18n'
 import { ROUTES } from '@/lib/site'
-import { ProcessPanel } from './ProcessPanel'
 import { styles } from './Disciplines.styles'
 
 export const Disciplines = ({ locale }: { locale: Locale }) => {
-  const { disciplines: t, nav } = getDictionary(locale)
+  const { disciplines: t } = getDictionary(locale)
 
   const panels = DISCIPLINES.map(({ id, glyph, art, tech, link }) => {
     const copy = t.items[id]
@@ -47,13 +46,13 @@ export const Disciplines = ({ locale }: { locale: Locale }) => {
   })
 
   return (
-    <Section id="services" labelledBy="services-title">
-      <Heading id="services-title" eyebrow={t.eyebrow} parts={t.title} />
+    <Section id="areas" labelledBy="areas-title">
+      <Heading id="areas-title" eyebrow={t.eyebrow} parts={t.title} />
       <div className="mt-block">
         <Tabs
           label={t.label}
-          tabs={[...DISCIPLINES.map(({ id }) => t.items[id].label), nav.process]}
-          panels={[...panels, <ProcessPanel key="process" locale={locale} />]}
+          tabs={DISCIPLINES.map(({ id }) => t.items[id].label)}
+          panels={panels}
         />
       </div>
     </Section>

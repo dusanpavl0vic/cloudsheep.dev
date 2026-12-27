@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test'
 
+// Kontakt forma se ovde namerno ne šalje: `mailto:` otvara pravu aplikaciju za mejl na računaru.
+
 test('kalkulator računa odmah i prijavljuje pogrešan unos', async ({ page }) => {
   await page.goto('/tools/led-resistor')
   const inputs = page.locator('form input')
@@ -15,23 +17,6 @@ test('kalkulator računa odmah i prijavljuje pogrešan unos', async ({ page }) =
 test('srpski kalkulator koristi zarez', async ({ page }) => {
   await page.goto('/sr/tools/voltage-divider')
   await expect(page.locator('dl')).toContainText(/\d,\d/)
-})
-
-test('kontakt forma vodi kroz tri koraka', async ({ page }) => {
-  await page.goto('/contact')
-  const next = page.getByRole('button', { name: 'Continue' })
-  await next.click()
-  await expect(page.locator('form [role=alert]')).toHaveText(/Pick what you need/)
-  await page.getByRole('button', { name: /Linux or systems/ }).click()
-  await next.click()
-  await page.getByRole('button', { name: 'Just an idea' }).click()
-  await page.getByRole('button', { name: 'Flexible' }).click()
-  await next.click()
-  await page.getByLabel('Your name').fill('Ana Test')
-  await page.getByLabel('Tell me about the project').fill('Kernel module')
-  await page.getByRole('button', { name: 'Prepare the email' }).click()
-  await expect(page.getByRole('heading', { name: /ready, Ana/ })).toBeVisible()
-  await expect(page.locator('pre')).toContainText('Kernel module')
 })
 
 test('filter projekata', async ({ page }) => {

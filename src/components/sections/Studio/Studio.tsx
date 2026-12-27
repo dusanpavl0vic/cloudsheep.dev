@@ -8,10 +8,10 @@ import { styles } from './Studio.styles'
 export const Studio = ({ locale }: { locale: Locale }) => {
   const { studio: t } = getDictionary(locale)
   return (
-    <Section id="studio" labelledBy="studio-title">
+    <Section id="about" labelledBy="about-title">
       <div className={styles.grid}>
         <div className={styles.copy}>
-          <Heading id="studio-title" eyebrow={t.eyebrow} parts={t.title} text={t.text} />
+          <Heading id="about-title" eyebrow={t.eyebrow} parts={t.title} text={t.text} />
           <p className={styles.quote}>{t.quote}</p>
         </div>
         <article className={styles.card}>

@@ -3,9 +3,9 @@ import type { Dictionary } from './en'
 export const sr: Dictionary = {
   meta: {
     home: {
-      title: 'CloudSheep: inženjerski studio za web, embedded i Linux',
+      title: 'CloudSheep: inženjerski portfolio za web, embedded i Linux',
       description:
-        'Jednočlani inženjerski studio iz Niša. Web i mobilne aplikacije, embedded i IoT, Linux, robotika i algoritmi, od prve skice do lansiranja.',
+        'Inženjerski portfolio, Dušan Pavlović iz Niša: projekti otvorenog koda, beleške i kalkulatori za web, embedded, Linux, robotiku i algoritme.',
     },
     projects: {
       title: 'Projekti',
@@ -24,13 +24,14 @@ export const sr: Dictionary = {
     contact: {
       title: 'Kontakt',
       description:
-        'Napiši mi šta praviš. Tri kratka koraka pripreme mejl sa svim što je potrebno za prvi odgovor.',
+        'Piši mi ako imaš pitanje, komentar ili ideju. Forma pripremi mejl u tvojoj aplikaciji za mejl.',
     },
     notFound: { title: 'Stranica nije pronađena', description: 'Ova stranica ne postoji.' },
   },
   common: {
     skip: 'Pređi na sadržaj',
-    startProject: 'Pokreni projekat',
+    write: 'Piši mi',
+    readNotes: 'Čitaj beleške',
     viewWork: 'Pogledaj projekte',
     allProjects: 'Svi projekti',
     allTools: 'Svi kalkulatori',
@@ -43,8 +44,8 @@ export const sr: Dictionary = {
   },
   nav: {
     label: 'Glavna navigacija',
-    studio: 'Studio',
-    services: 'Usluge',
+    about: 'O meni',
+    areas: 'Oblasti',
     work: 'Projekti',
     tools: 'Kalkulatori',
     notes: 'Beleške',
@@ -52,14 +53,12 @@ export const sr: Dictionary = {
     openMenu: 'Otvori meni',
     closeMenu: 'Zatvori meni',
     workTitle: 'Sve što je do sada urađeno.',
-    process: 'Proces',
   },
-  topbar: { status: 'Otvoren za nove projekte', cta: 'Zakaži uvodni razgovor od 30 minuta' },
   hero: {
-    eyebrow: 'Jednočlani inženjerski studio · Niš, Srbija',
-    title: ['Ceo proizvod iz', 'jednih ruku.'],
-    lead: 'Web i mobilne aplikacije, embedded uređaji, Linux, robotika i algoritmi ispod svega toga. Dizajn, kod i isporuku radi ista osoba, od prve skice do lansiranja.',
-    points: ['Obim dogovoren pismeno', 'Kod je tvoj od prvog dana', 'Svake nedelje nešto za probu'],
+    eyebrow: 'Inženjerski portfolio · Niš, Srbija',
+    title: ['Od kernela', 'do pregledača.'],
+    lead: 'Web i mobilne aplikacije, embedded uređaji, Linux, robotika i algoritmi ispod svega toga. Projekti sa izvornim kodom, kratke beleške i besplatni kalkulatori.',
+    points: ['Izvorni kod za svaki projekat', 'Beleške o naučenom', 'Kalkulatori sa formulom'],
     race: 'Stanje trke',
     lap: 'krug 34 / 57',
     leader: 'Vodeći',
@@ -68,16 +67,10 @@ export const sr: Dictionary = {
     car: 'Bolid 01',
     scope: 'PWM · 20 kHz',
     terminal: {
-      who: 'jednočlani inženjerski studio',
+      who: 'inženjer iz Niša',
       stack: 'web · embedded · linux · robotika',
-      status: 'otvoren za nove projekte',
       projects: { one: 'projekat', few: 'projekta', other: 'projekata' },
     },
-  },
-  banner: {
-    status: 'Otvoren za nove projekte',
-    text: 'Zakaži uvodni razgovor od 30 minuta i dobij pisani predlog i rokove u roku od 48 sati.',
-    cta: 'Zakaži razgovor',
   },
   disciplines: {
     eyebrow: 'Čime se bavim',
@@ -85,12 +78,11 @@ export const sr: Dictionary = {
     label: 'Oblasti',
     explore: 'Pogledaj projekte',
     tryTools: 'Isprobaj kalkulatore',
-    startCall: 'Kreni od razgovora od 30 minuta',
     items: {
       web: {
         label: 'Web i mobilne',
         title: 'Web i mobilne aplikacije',
-        text: 'Brze aplikacije koje se lako održavaju, od sajta za predstavljanje do kontrolne table sa pravim modelom podataka.',
+        text: 'Brze aplikacije koje se lako održavaju, sa pravim modelom podataka iza njih.',
         points: [
           'Next.js, React i Angular',
           'API-ji u .NET-u i Node.js-u',
@@ -139,32 +131,6 @@ export const sr: Dictionary = {
       },
     },
   },
-  process: {
-    title: 'Kako teče projekat',
-    text: 'Četiri koraka, ista za svaki projekat. Uvek znaš šta je sledeće.',
-    steps: [
-      {
-        title: 'Razgovor',
-        text: 'Poziv i pisani predlog. Dogovorimo se šta je uspeh pre nego što se išta nacrta.',
-        out: 'predlog · rokovi',
-      },
-      {
-        title: 'Dizajn',
-        text: 'Skice, arhitektura i prototip koji možeš da isprobaš.',
-        out: 'arhitektura · prototip',
-      },
-      {
-        title: 'Izrada',
-        text: 'Svake nedelje verzija koja radi. Gledaš kako proizvod raste, umesto da ga čekaš.',
-        out: 'nedeljne verzije',
-      },
-      {
-        title: 'Lansiranje i briga',
-        text: 'Puštanje u rad, nadzor i podrška. Dostupan sam i posle lansiranja.',
-        out: 'lansiranje · nadzor · podrška',
-      },
-    ],
-  },
   stack: {
     eyebrow: 'Tehnologije',
     title: ['Biram po projektu,', 'ne po trendu.'],
@@ -186,7 +152,7 @@ export const sr: Dictionary = {
   },
   work: {
     eyebrow: 'Projekti',
-    title: ['Dokazi,', 'a ne obećanja.'],
+    title: ['Projekti sa', 'izvornim kodom.'],
     label: 'Izdvojeni projekti',
     pause: 'Zaustavi smenjivanje',
     play: 'Pokreni smenjivanje',
@@ -195,7 +161,7 @@ export const sr: Dictionary = {
   },
   tools: {
     eyebrow: 'Kalkulatori',
-    title: ['Korisno i pre', 'nego što mi pišeš.'],
+    title: ['Mali alati za', 'česte računice.'],
     text: 'Mali kalkulatori za računice koje se stalno pojavljuju u ovom poslu. Rade u pregledaču, a formula je uvek prikazana.',
     pageTitle: ['Inženjerski', 'kalkulatori.'],
     open: 'Otvori',
@@ -241,10 +207,10 @@ export const sr: Dictionary = {
     ],
   },
   studio: {
-    eyebrow: 'Studio',
-    title: ['Jedna osoba,', 'ceo proizvod.'],
-    text: 'Inženjer koji ti odgovori na prvi mejl osmišljava i sistem, piše kod i pušta ga u rad. Kad projektu treba specijalista, uključim nekoga kome verujem, a odgovornost ostaje na meni.',
-    quote: 'Razgovaraš direktno sa osobom koja piše kod. Bez posrednika i bez prevođenja.',
+    eyebrow: 'O meni',
+    title: ['Jedan inženjer,', 'više slojeva.'],
+    text: 'Ja sam Dušan, inženjer iz Niša. Volim da radim na celom sistemu, od kernel modula i senzora do baze i ekrana, i objavljujem kod.',
+    quote: 'Na ovom sajtu skupljam svoje projekte, beleške i alate.',
     place: 'Niš, Srbija',
     role: 'Dizajn i razvoj',
     degree:
@@ -258,44 +224,7 @@ export const sr: Dictionary = {
     published: 'Objavljeno',
     more: 'Još beležaka',
   },
-  faq: {
-    title: ['Često pitanje,', 'jasan odgovor.'],
-    expand: 'Otvori sve',
-    collapse: 'Zatvori sve',
-    chatQuestion: 'Možemo li da počnemo sledećeg meseca?',
-    chatAnswer:
-      'Zakaži uvodni razgovor od 30 minuta i dobijaš pisani predlog i rokove u roku od 48 sati.',
-    replies: 'odgovara u roku od jednog radnog dana',
-    still: 'Imaš još pitanja?',
-    ask: 'Pitaj direktno',
-    items: [
-      {
-        q: 'Da li je to stvarno samo jedna osoba?',
-        a: 'Jeste. Jedan inženjer osmišljava, dizajnira i piše kod. Za posebne potrebe uključim saradnike kojima verujem, ali odgovornost uvek ostaje na meni.',
-      },
-      {
-        q: 'Kakve projekte radiš?',
-        a: 'Web i mobilne aplikacije, firmver i IoT sisteme, Linux, računarski vid i softver u kom su algoritmi glavni posao. Najzanimljiviji su projekti koji spajaju hardver i softver.',
-      },
-      {
-        q: 'Radiš li i dizajn i razvoj?',
-        a: 'Da, i u tome je suština. Između dizajna i izrade se ništa ne izgubi, jer oba radi ista osoba.',
-      },
-      {
-        q: 'Koliko traje jedan projekat?',
-        a: 'Prototip obično traje 1 do 2 nedelje. Tipičan proizvod traje 8 do 16 nedelja, uz verziju koja radi svake nedelje.',
-      },
-      {
-        q: 'Čiji je kod?',
-        a: 'Tvoj, u celosti, od prvog dana. Repozitorijumi su u tvojoj organizaciji, pa ne zavisiš od mene.',
-      },
-      {
-        q: 'Gde se nalaziš?',
-        a: 'U Nišu, u vremenskoj zoni CET. To se poklapa sa celom Evropom i sa prepodnevom u SAD. Radim na srpskom i engleskom.',
-      },
-    ],
-  },
-  cta: { title: ['Jedan studio. Jedna osoba.', 'Ceo proizvod.'], primary: 'Pošalji poruku' },
+  cta: { title: ['Pitanje ili ideja?', 'Piši mi.'] },
   projects: {
     title: ['Sve što je', 'do sada urađeno.'],
     text: 'IoT sistemi, kernel kod, računarski vid, kriptografija, mobilne i web aplikacije. Svaki projekat vodi do svog izvornog koda.',
@@ -322,62 +251,24 @@ export const sr: Dictionary = {
   },
   contact: {
     eyebrow: 'Kontakt',
-    title: ['Napiši mi', 'šta praviš.'],
-    text: 'Tri kratka koraka pripreme mejl koji sam proveriš i pošalješ. Čitam svaku poruku i odgovaram u roku od jednog radnog dana.',
-    step: 'Korak {n} od 3',
-    needTitle: 'Šta ti treba?',
-    needs: {
-      web: { title: 'Web ili mobilna aplikacija', text: 'Sajt, kontrolna tabla, proizvod' },
-      embedded: { title: 'Embedded ili IoT', text: 'Firmver, senzori, uređaji' },
-      linux: { title: 'Linux ili sistemi', text: 'Kernel, serveri, puštanje u rad' },
-      robotics: { title: 'Robotika ili vid', text: 'Kamere, kretanje, upravljanje' },
-      algorithms: { title: 'Algoritmi', text: 'Performanse, podaci, istraživanje' },
-      other: { title: 'Nešto drugo', text: 'Opiši u trećem koraku' },
-    },
-    stageTitle: 'Dokle je projekat stigao?',
-    stages: {
-      idea: 'Samo ideja',
-      spec: 'Pisana specifikacija',
-      prototype: 'Prototip koji radi',
-      live: 'Proizvod u upotrebi',
-    },
-    launchTitle: 'Kada treba da krene?',
-    launches: {
-      asap: 'Što pre',
-      quarter: '1 do 3 meseca',
-      half: '3 do 6 meseci',
-      flexible: 'Fleksibilno',
-    },
-    detailsTitle: 'O tebi i projektu',
+    title: ['Piši', 'mi.'],
+    text: 'Pitanje, komentar ili ideja o nečemu sa sajta. Forma pripremi mejl koji sam proveriš i pošalješ.',
     name: 'Tvoje ime',
-    message: 'Opiši projekat',
-    call: 'Željeni termin za uvodni razgovor',
-    callHint: 'nije obavezno · 30 minuta · video poziv · vreme u Nišu (CET). Potvrđujem mejlom.',
-    back: 'Nazad',
-    next: 'Nastavi',
+    message: 'Tvoja poruka',
     send: 'Pripremi mejl',
-    errors: {
-      need: 'Izaberi šta ti treba, pa nastavi.',
-      plan: 'Izaberi dokle je projekat stigao i kada treba da krene.',
-      details: 'Upiši ime i par reči o projektu.',
-    },
-    summary: 'Pregled',
-    summaryRows: { need: 'Projekat', stage: 'Faza', launch: 'Početak', call: 'Razgovor' },
-    empty: 'Nije izabrano',
+    error: 'Upiši ime i poruku.',
     doneTitle: 'Mejl je spreman, {name}.',
     doneText:
-      'Trebalo bi da je tvoja aplikacija za mejl otvorena sa popunjenom porukom. Proveri je i tamo pritisni slanje. Ako se ništa nije otvorilo, kopiraj tekst i pošalji ga na adresu ispod.',
+      'Trebalo bi da je tvoja aplikacija za mejl otvorena sa popunjenom porukom. Proveri je i tamo pritisni slanje. Ako se ništa nije otvorilo, kopiraj tekst i pošalji ga na adresu sa ove stranice.',
     copy: 'Kopiraj tekst',
     copied: 'Kopirano',
     openAgain: 'Otvori mejl ponovo',
     restart: 'Kreni ispočetka',
-    prefer: 'Više voliš da pišeš direktno?',
-    subject: 'Nov projekat',
+    prefer: 'Ili direktno:',
+    subject: 'Poruka sa cloudsheep.dev',
   },
   footer: {
-    tagline:
-      'Inženjerski studio iz Niša. Web, embedded, Linux i robotika, od prve skice do lansiranja.',
-    studio: 'Studio',
+    tagline: 'Inženjerski portfolio iz Niša. Web, embedded, Linux, robotika i algoritmi.',
     work: 'Projekti',
     tools: 'Kalkulatori',
     contact: 'Kontakt',

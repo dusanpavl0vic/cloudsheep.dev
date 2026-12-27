@@ -1,84 +1,35 @@
 import { useState } from 'react'
 import { SITE } from '@/lib/site'
-import type { Dictionary } from '@/i18n'
-import type { Locale } from '@/i18n/config'
-import {
-  checkStep,
-  EMPTY_BRIEF,
-  mailtoHref,
-  nextCallDays,
-  type Brief,
-  type CallDay,
-  type Step,
-  type StepError,
-} from './ContactForm.utils'
+import { EMPTY_MESSAGE, isComplete, mailtoHref, type Message } from './ContactForm.utils'
 
-const INTL_LOCALE: Record<Locale, string> = { en: 'en-GB', sr: 'sr-Latn-RS' }
-
-export const useContactForm = (locale: Locale, t: Dictionary['contact']) => {
-  const [edits, setEdits] = useState<Partial<Brief>>({})
-  const [step, setStep] = useState<Step>(1)
-  const [error, setError] = useState<StepError | null>(null)
+export const useContactForm = (subject: string) => {
+  const [values, setValues] = useState<Message>(EMPTY_MESSAGE)
+  const [invalid, setInvalid] = useState(false)
   const [done, setDone] = useState(false)
-  // Datumi se računaju tek na klik, pa HTML sa servera ne zavisi od dana kad je napravljen.
-  const [callDays, setCallDays] = useState<CallDay[]>([])
 
-  const brief: Brief = { ...EMPTY_BRIEF, ...edits }
-
-  const rows = [
-    [t.summaryRows.need, brief.need && t.needs[brief.need].title],
-    [t.summaryRows.stage, brief.stage && t.stages[brief.stage]],
-    [t.summaryRows.launch, brief.launch && t.launches[brief.launch]],
-    [t.summaryRows.call, brief.call],
-  ] as const
-  const summary = rows.map(([label, value]) => ({ label, value: value || t.empty }))
-
-  const text = [
-    ...summary.map(({ label, value }) => `${label}: ${value}`),
-    '',
-    brief.message.trim(),
-    '',
-    brief.name.trim(),
-  ].join('\n')
-  const href = mailtoHref(
-    SITE.email,
-    `${t.subject}: ${brief.need ? t.needs[brief.need].title : ''}`,
-    text,
-  )
+  const text = `${values.message.trim()}\n\n${values.name.trim()}`
+  const href = mailtoHref(SITE.email, subject, text)
 
   return {
-    brief,
-    step,
-    error,
+    values,
+    invalid,
     done,
-    callDays,
-    summary,
     text,
     href,
-    update: (patch: Partial<Brief>) => {
-      setEdits((current) => ({ ...current, ...patch }))
-      setError(null)
+    update: (patch: Partial<Message>) => {
+      setValues((current) => ({ ...current, ...patch }))
+      setInvalid(false)
     },
-    back: () => {
-      setStep((current) => (current === 3 ? 2 : 1))
-      setError(null)
-    },
-    /** Nastavlja na sledeći korak, a na poslednjem otvara aplikaciju za mejl. */
-    advance: () => {
-      const problem = checkStep(step, brief)
-      setError(problem)
-      if (problem) return
-      if (step === 3) {
-        window.location.href = href
-        setDone(true)
-        return
-      }
-      if (step === 2) setCallDays(nextCallDays(new Date(), INTL_LOCALE[locale]))
-      setStep(step === 1 ? 2 : 3)
+    /** Sajt ne šalje mejl, nego otvara aplikaciju posetioca sa gotovom porukom. */
+    submit: () => {
+      const complete = isComplete(values)
+      setInvalid(!complete)
+      if (!complete) return
+      window.location.href = href
+      setDone(true)
     },
     restart: () => {
-      setEdits({ message: '' })
-      setStep(1)
+      setValues(EMPTY_MESSAGE)
       setDone(false)
     },
   }

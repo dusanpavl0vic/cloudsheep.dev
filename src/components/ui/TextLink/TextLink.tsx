@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { Arrow } from '@/components/ui/Arrow'
 import { cx } from '@/lib/cx'
 import { styles } from './TextLink.styles'
 
@@ -19,17 +20,9 @@ export const TextLink = ({
   const className = cx(styles.base, styles.tone[tone])
   const content = (
     <>
-      {direction === 'back' && (
-        <span className={styles.back} aria-hidden="true">
-          ←
-        </span>
-      )}
+      {direction === 'back' && <Arrow direction="left" className={styles.back} />}
       {children}
-      {direction === 'forward' && (
-        <span className={styles.forward} aria-hidden="true">
-          →
-        </span>
-      )}
+      {direction === 'forward' && <Arrow className={styles.forward} />}
     </>
   )
   return /^(https?:|mailto:)/.test(href) ? (

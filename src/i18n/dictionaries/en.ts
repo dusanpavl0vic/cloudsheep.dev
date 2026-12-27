@@ -3,9 +3,9 @@ import type { PluralForms } from '../plural'
 export const en = {
   meta: {
     home: {
-      title: 'CloudSheep: web, embedded and Linux engineering studio',
+      title: 'CloudSheep: web, embedded and Linux engineering portfolio',
       description:
-        'One-person engineering studio from Niš, Serbia. Web and mobile apps, embedded and IoT, Linux, robotics and algorithms, from first sketch to launch.',
+        'Engineering portfolio of Dušan Pavlović from Niš, Serbia: open-source projects, notes and calculators on web, embedded, Linux, robotics and algorithms.',
     },
     projects: {
       title: 'Projects',
@@ -24,13 +24,14 @@ export const en = {
     contact: {
       title: 'Contact',
       description:
-        'Tell me what you are building. Three short steps prepare an email with everything needed for a first reply.',
+        'Write to me with a question, a comment or an idea. The form prepares an email in your own email app.',
     },
     notFound: { title: 'Page not found', description: 'This page does not exist.' },
   },
   common: {
     skip: 'Skip to content',
-    startProject: 'Start a project',
+    write: 'Write to me',
+    readNotes: 'Read the notes',
     viewWork: 'View projects',
     allProjects: 'All projects',
     allTools: 'All calculators',
@@ -43,8 +44,8 @@ export const en = {
   },
   nav: {
     label: 'Main',
-    studio: 'Studio',
-    services: 'Services',
+    about: 'About',
+    areas: 'Areas',
     work: 'Projects',
     tools: 'Calculators',
     notes: 'Notes',
@@ -52,14 +53,16 @@ export const en = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     workTitle: 'Everything shipped so far.',
-    process: 'Process',
   },
-  topbar: { status: 'Open to new projects', cta: 'Book a 30-minute intro call' },
   hero: {
-    eyebrow: 'One-person engineering studio · Niš, Serbia',
-    title: ['Whole products, built by', 'one.'],
-    lead: 'Web and mobile apps, embedded devices, Linux, robotics and the algorithms underneath. Designed, coded and shipped by the same person, from first sketch to launch.',
-    points: ['Scope agreed in writing', 'Code you own from day one', 'Something to try every week'],
+    eyebrow: 'Engineering portfolio · Niš, Serbia',
+    title: ['From the kernel', 'to the browser.'],
+    lead: 'Web and mobile apps, embedded devices, Linux, robotics and the algorithms underneath. Projects with source code, short notes and free calculators.',
+    points: [
+      'Source code for every project',
+      'Notes on what I learned',
+      'Calculators with the formula',
+    ],
     race: 'Race state',
     lap: 'lap 34 / 57',
     leader: 'Leader',
@@ -68,16 +71,10 @@ export const en = {
     car: 'Car 01',
     scope: 'PWM · 20 kHz',
     terminal: {
-      who: 'one-person engineering studio',
+      who: 'engineer from Niš, Serbia',
       stack: 'web · embedded · linux · robotics',
-      status: 'open to new projects',
       projects: { one: 'project', other: 'projects' } as PluralForms,
     },
-  },
-  banner: {
-    status: 'Open to new projects',
-    text: 'Book a 30-minute intro call and get a written brief and timeline within 48 hours.',
-    cta: 'Book a call',
   },
   disciplines: {
     eyebrow: 'What I do',
@@ -85,12 +82,11 @@ export const en = {
     label: 'Disciplines',
     explore: 'See projects',
     tryTools: 'Try the calculators',
-    startCall: 'Start with a 30-minute call',
     items: {
       web: {
         label: 'Web & mobile',
         title: 'Web and mobile apps',
-        text: 'Fast apps that are easy to maintain, from a marketing site to a dashboard with a real data model behind it.',
+        text: 'Fast apps that are easy to maintain, with a real data model behind them.',
         points: [
           'Next.js, React and Angular',
           'APIs in .NET and Node.js',
@@ -139,32 +135,6 @@ export const en = {
       },
     },
   },
-  process: {
-    title: 'How a project runs',
-    text: 'Four steps, the same for every project. You always know what happens next.',
-    steps: [
-      {
-        title: 'Discover',
-        text: 'A call and a written brief. We agree what success looks like before anything is drawn.',
-        out: 'brief · timeline',
-      },
-      {
-        title: 'Design',
-        text: 'Wireframes, architecture and a prototype you can click or hold.',
-        out: 'architecture · prototype',
-      },
-      {
-        title: 'Build',
-        text: 'A working version every week. You watch the product grow, not wait for it.',
-        out: 'weekly releases',
-      },
-      {
-        title: 'Ship & care',
-        text: 'Launch, monitoring and support. I stay reachable after the launch.',
-        out: 'launch · monitoring · support',
-      },
-    ],
-  },
   stack: {
     eyebrow: 'Stack',
     title: ['Chosen per project,', 'not per trend.'],
@@ -186,7 +156,7 @@ export const en = {
   },
   work: {
     eyebrow: 'Projects',
-    title: ['Proof,', 'not promises.'],
+    title: ['Projects with', 'source code.'],
     label: 'Featured projects',
     pause: 'Pause the slideshow',
     play: 'Play the slideshow',
@@ -195,7 +165,7 @@ export const en = {
   },
   tools: {
     eyebrow: 'Calculators',
-    title: ['Useful before', 'you even write to me.'],
+    title: ['Small tools for', 'everyday sums.'],
     text: 'Small calculators for the sums that come up in this work. They run in your browser, and the formula is always shown.',
     pageTitle: ['Engineering', 'calculators.'],
     open: 'Open',
@@ -242,10 +212,10 @@ export const en = {
     ],
   },
   studio: {
-    eyebrow: 'Studio',
-    title: ['One person,', 'the whole product.'],
-    text: 'The engineer who answers your first email also designs the system, writes the code and puts it into production. When a project needs a specialist, I bring in someone I trust, and the responsibility stays with me.',
-    quote: 'You talk directly to the person writing the code. No middlemen, no translation.',
+    eyebrow: 'About',
+    title: ['One engineer,', 'many layers.'],
+    text: 'I am Dušan, an engineer from Niš. I like working across the whole system, from kernel modules and sensors to databases and the screen, and I publish the code.',
+    quote: 'This site is where I collect my projects, notes and tools.',
     place: 'Niš, Serbia',
     role: 'Design and development',
     degree:
@@ -259,44 +229,7 @@ export const en = {
     published: 'Published',
     more: 'More notes',
   },
-  faq: {
-    title: ['Asked before,', 'answered here.'],
-    expand: 'Expand all',
-    collapse: 'Collapse all',
-    chatQuestion: 'Can we start next month?',
-    chatAnswer:
-      'Book a 30-minute intro call and you get a written brief and timeline within 48 hours.',
-    replies: 'replies within one working day',
-    still: 'Still have a question?',
-    ask: 'Ask directly',
-    items: [
-      {
-        q: 'Is it really just one person?',
-        a: 'Yes. One engineer does the thinking, the design and the code. For specialized needs I bring in trusted collaborators, but the responsibility never leaves this desk.',
-      },
-      {
-        q: 'What kind of projects do you take?',
-        a: 'Web and mobile apps, firmware and IoT systems, Linux work, computer vision and algorithm-heavy software. Projects that mix hardware and software are the most fun.',
-      },
-      {
-        q: 'Do you do design and development together?',
-        a: 'Yes, and that is the point. Nothing gets lost between the design file and the build, because the same person makes both.',
-      },
-      {
-        q: 'How long does a project take?',
-        a: 'A prototype usually takes 1 to 2 weeks. A typical product takes 8 to 16 weeks, with a working version every week.',
-      },
-      {
-        q: 'Who owns the code?',
-        a: 'You do, all of it, from day one. The repositories live in your organization, so there is no lock-in.',
-      },
-      {
-        q: 'Where are you based?',
-        a: 'Niš, Serbia, in the CET time zone. That overlaps with all of Europe and with US mornings. I work in English and Serbian.',
-      },
-    ],
-  },
-  cta: { title: ['One studio. One person.', 'Whole product.'], primary: 'Send a message' },
+  cta: { title: ['A question or an idea?', 'Write to me.'] },
   projects: {
     title: ['Everything', 'shipped so far.'],
     text: 'IoT systems, kernel code, computer vision, cryptography, mobile and web apps. Each one links to its source code.',
@@ -323,62 +256,25 @@ export const en = {
   },
   contact: {
     eyebrow: 'Contact',
-    title: ['Tell me what', 'you are building.'],
-    text: 'Three short steps. They prepare an email you can check and send yourself. I read every message and reply within one working day.',
-    step: 'Step {n} of 3',
-    needTitle: 'What do you need?',
-    needs: {
-      web: { title: 'Web or mobile app', text: 'Site, dashboard, product' },
-      embedded: { title: 'Embedded or IoT', text: 'Firmware, sensors, devices' },
-      linux: { title: 'Linux or systems', text: 'Kernel, servers, deployment' },
-      robotics: { title: 'Robotics or vision', text: 'Cameras, motion, control' },
-      algorithms: { title: 'Algorithms', text: 'Performance, data, research' },
-      other: { title: 'Something else', text: 'Describe it in step three' },
-    },
-    stageTitle: 'Where are you now?',
-    stages: {
-      idea: 'Just an idea',
-      spec: 'Written specification',
-      prototype: 'Working prototype',
-      live: 'Live product',
-    },
-    launchTitle: 'When should it launch?',
-    launches: {
-      asap: 'As soon as possible',
-      quarter: '1 to 3 months',
-      half: '3 to 6 months',
-      flexible: 'Flexible',
-    },
-    detailsTitle: 'About you and the project',
+    title: ['Write', 'to me.'],
+    text: 'A question, a comment or an idea about something here. The form prepares an email that you check and send yourself.',
     name: 'Your name',
-    message: 'Tell me about the project',
-    call: 'Preferred time for an intro call',
-    callHint: 'optional · 30 minutes · video call · Niš time (CET). I confirm it by email.',
-    back: 'Back',
-    next: 'Continue',
+    message: 'Your message',
     send: 'Prepare the email',
-    errors: {
-      need: 'Pick what you need to continue.',
-      plan: 'Pick where you are now and when it should launch.',
-      details: 'Add your name and a few words about the project.',
-    },
-    summary: 'Summary',
-    summaryRows: { need: 'Project', stage: 'Stage', launch: 'Launch', call: 'Intro call' },
-    empty: 'Not picked',
+    error: 'Add your name and a message.',
     doneTitle: 'Your email is ready, {name}.',
     doneText:
-      'Your email app should be open with the message filled in. Check it and press send there. If nothing opened, copy the text and send it to the address below.',
+      'Your email app should be open with the message filled in. Check it and press send there. If nothing opened, copy the text and send it to the address on this page.',
     copy: 'Copy the text',
     copied: 'Copied',
     openAgain: 'Open the email again',
     restart: 'Start over',
-    prefer: 'Prefer to write directly?',
-    subject: 'New project',
+    prefer: 'Or directly:',
+    subject: 'Message from cloudsheep.dev',
   },
   footer: {
     tagline:
-      'Engineering studio from Niš, Serbia. Web, embedded, Linux and robotics, from first sketch to launch.',
-    studio: 'Studio',
+      'Engineering portfolio from Niš, Serbia. Web, embedded, Linux, robotics and algorithms.',
     work: 'Projects',
     tools: 'Calculators',
     contact: 'Contact',

@@ -1,21 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { checkStep, EMPTY_BRIEF, mailtoHref, nextCallDays } from './ContactForm.utils'
+import { isComplete, mailtoHref } from './ContactForm.utils'
 
 describe('kontakt', () => {
-  it('svaki korak traži svoja polja', () => {
-    expect(checkStep(1, EMPTY_BRIEF)).toBe('need')
-    expect(checkStep(1, { ...EMPTY_BRIEF, need: 'linux' })).toBeNull()
-    expect(checkStep(2, { ...EMPTY_BRIEF, stage: 'idea' })).toBe('plan')
-    expect(checkStep(3, { ...EMPTY_BRIEF, name: ' ', message: 'x' })).toBe('details')
-  })
-  it('termini preskaču vikend', () => {
-    // petak 25. 12. 2026.
-    const days = nextCallDays(new Date(2026, 11, 25), 'en-GB')
-    expect(days.map((day) => day.label.slice(0, 3))).toEqual(['Mon', 'Tue', 'Wed'])
+  it('traži ime i poruku, a razmak ne važi', () => {
+    expect(isComplete({ name: 'Ana', message: 'Zdravo' })).toBe(true)
+    expect(isComplete({ name: ' ', message: 'Zdravo' })).toBe(false)
+    expect(isComplete({ name: 'Ana', message: '' })).toBe(false)
   })
   it('mailto čuva naša slova, & i nove redove', () => {
-    const href = mailtoHref('a@b.c', 'R&D', 'Šta\nima')
-    const url = new URL(href)
+    const url = new URL(mailtoHref('a@b.c', 'R&D', 'Šta\nima'))
     expect(url.searchParams.get('subject')).toBe('R&D')
     expect(url.searchParams.get('body')).toBe('Šta\r\nima')
   })

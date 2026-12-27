@@ -10,11 +10,4 @@ export const styles = {
   visual:
     'dot-grid grid place-items-center border-t border-line bg-bg p-[clamp(20px,3vw,40px)] lg:border-t-0 lg:border-l',
   art: 'h-auto w-full max-w-[420px]',
-  steps: 'border-t border-line bg-bg px-[clamp(20px,3vw,40px)] py-3 lg:border-t-0 lg:border-l',
-  step: 'grid grid-cols-[44px_minmax(0,1fr)] gap-3.5 border-b border-line py-4 last:border-b-0',
-  stepNumber:
-    'grid size-10 place-items-center border border-line bg-card font-mono text-[12.5px] font-medium text-acc',
-  stepTitle: 'font-bold text-hd',
-  stepText: 'text-[14.5px] leading-normal',
-  stepOut: 'mt-1 font-mono text-[12px] text-tx-3',
 }

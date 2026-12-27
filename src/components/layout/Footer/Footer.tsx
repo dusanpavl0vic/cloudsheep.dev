@@ -14,15 +14,15 @@ import { styles } from './Footer.styles'
 const FOOTER_TOOLS = 4
 
 export const Footer = ({ locale }: { locale: Locale }) => {
-  const { footer, nav, common, faq } = getDictionary(locale)
+  const { footer, nav, common } = getDictionary(locale)
   const to = (path: string) => localeHref(locale, path)
 
   const columns = [
     {
-      title: footer.studio,
+      title: SITE.name,
       links: [
-        { label: nav.services, href: to(ROUTES.services) },
-        { label: 'FAQ', href: to(ROUTES.faq) },
+        { label: nav.about, href: to(ROUTES.about) },
+        { label: nav.areas, href: to(ROUTES.areas) },
         { label: nav.notes, href: to(ROUTES.notes) },
         { label: nav.contact, href: to(ROUTES.contact) },
       ],
@@ -61,7 +61,6 @@ export const Footer = ({ locale }: { locale: Locale }) => {
             <a href={`mailto:${SITE.email}`} className={styles.email}>
               {SITE.email}
             </a>
-            <p className={styles.reply}>{faq.replies}</p>
           </div>
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title} className={styles.column}>

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { NoteMeta } from '@/components/notes/NoteCard'
+import { Arrow } from '@/components/ui/Arrow'
 import { Heading, Section } from '@/components/ui/Section'
 import { TextLink } from '@/components/ui/TextLink'
 import { NOTES } from '@/content/notes'
@@ -37,7 +38,8 @@ export const NotesPreview = ({ locale }: { locale: Locale }) => {
           <h3 className={styles.featuredTitle}>{copy.title}</h3>
           <span className={styles.featuredLead}>{copy.lead}</span>
           <span className={styles.featuredLink}>
-            {t.read} <span aria-hidden="true">→</span>
+            {t.read}
+            <Arrow />
           </span>
         </Link>
         <ul className={styles.rows}>
@@ -50,7 +52,7 @@ export const NotesPreview = ({ locale }: { locale: Locale }) => {
                   <NoteMeta note={note} locale={locale} />
                 </span>
                 <span className={styles.rowArrow} aria-hidden="true">
-                  →
+                  <Arrow />
                 </span>
               </Link>
             </li>

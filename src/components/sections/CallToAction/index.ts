@@ -1,1 +1,1 @@
-export { Banner, CallToAction } from './CallToAction'
+export { CallToAction } from './CallToAction'

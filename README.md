@@ -1,6 +1,6 @@
 # CloudSheep
 
-Sajt inženjerskog studija [cloudsheep.dev](https://cloudsheep.dev): projekti, beleške, kalkulatori i
+Inženjerski portfolio [cloudsheep.dev](https://cloudsheep.dev): projekti, beleške, kalkulatori i
 kontakt, na engleskom (`/`) i srpskom (`/sr`). Čist frontend: Next.js u build-u napravi statične HTML
 fajlove, bez servera i baze.
 

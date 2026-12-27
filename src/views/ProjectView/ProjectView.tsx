@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { SystemDiagram } from '@/components/projects/SystemDiagram'
+import { Arrow } from '@/components/ui/Arrow'
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs'
 import { ButtonLink } from '@/components/ui/Button'
 import { JsonLd } from '@/components/ui/JsonLd'
@@ -80,7 +81,7 @@ export const ProjectView = ({ project, locale }: { project: Project; locale: Loc
             <span className={styles.nextName}>{next.name}</span>
           </span>
           <span className={styles.nextArrow} aria-hidden="true">
-            →
+            <Arrow size={18} />
           </span>
         </Link>
       </Section>

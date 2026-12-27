@@ -6,7 +6,7 @@ export const ContactView = ({ locale }: { locale: Locale }) => {
   const { contact, common } = getDictionary(locale)
   return (
     <PageIntro eyebrow={contact.eyebrow} parts={contact.title} text={contact.text}>
-      <ContactForm locale={locale} t={contact} mailHint={common.opensMail} />
+      <ContactForm t={contact} mailHint={common.opensMail} />
     </PageIntro>
   )
 }

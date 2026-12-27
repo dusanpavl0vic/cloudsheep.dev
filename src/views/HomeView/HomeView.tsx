@@ -1,6 +1,5 @@
-import { Banner, CallToAction } from '@/components/sections/CallToAction'
+import { CallToAction } from '@/components/sections/CallToAction'
 import { Disciplines } from '@/components/sections/Disciplines'
-import { Faq } from '@/components/sections/Faq'
 import { Hero } from '@/components/sections/Hero'
 import { NotesPreview } from '@/components/sections/NotesPreview'
 import { StackGrid } from '@/components/sections/StackGrid'
@@ -10,21 +9,19 @@ import { ToolsPreview } from '@/components/sections/ToolsPreview'
 import { WorkShowcase } from '@/components/sections/WorkShowcase'
 import { JsonLd } from '@/components/ui/JsonLd'
 import { getDictionary, type Locale } from '@/i18n'
-import { studioJsonLd } from '@/lib/jsonLd'
+import { personJsonLd } from '@/lib/jsonLd'
 
 export const HomeView = ({ locale }: { locale: Locale }) => (
   <>
-    <JsonLd data={studioJsonLd(locale, getDictionary(locale).meta.home.description)} />
+    <JsonLd data={personJsonLd(locale, getDictionary(locale).meta.home.description)} />
     <Hero locale={locale} />
-    <Banner locale={locale} />
-    <Disciplines locale={locale} />
     <WorkShowcase locale={locale} />
+    <NotesPreview locale={locale} />
+    <Disciplines locale={locale} />
     <ToolsPreview locale={locale} />
     <StackGrid locale={locale} />
     <Standards locale={locale} />
     <Studio locale={locale} />
-    <NotesPreview locale={locale} />
-    <Faq locale={locale} />
     <CallToAction locale={locale} />
   </>
 )

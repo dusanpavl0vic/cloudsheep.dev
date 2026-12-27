@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useRef, type ReactNode } from 'react'
+import { Arrow } from '@/components/ui/Arrow'
 import { styles } from './MobileMenu.styles'
 
 interface MobileMenuProps {
@@ -59,9 +60,7 @@ export const MobileMenu = ({ items, openLabel, closeLabel, logo, footer }: Mobil
             <li key={href}>
               <Link href={href} onClick={close} className={styles.link}>
                 {label}
-                <span className={styles.arrow} aria-hidden="true">
-                  →
-                </span>
+                <Arrow size={20} className={styles.arrow} />
               </Link>
             </li>
           ))}

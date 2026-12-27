@@ -1,6 +1,6 @@
 # CloudSheep
 
-Statični sajt studija u **Next.js** (App Router, `output: 'export'`), bez backenda. Engleski je na `/`,
+Statični portfolio u **Next.js** (App Router, `output: 'export'`), bez backenda. Engleski je na `/`,
 srpski na `/sr`. Struktura, komande i česte izmene su u `README.md`.
 
 ## Pravila

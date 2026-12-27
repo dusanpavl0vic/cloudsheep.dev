@@ -1,3 +1,4 @@
+import { Arrow } from '@/components/ui/Arrow'
 import { StatusDot } from '@/components/ui/Tag'
 import { PROJECTS } from '@/content/projects'
 import { getDictionary, plural, type Locale } from '@/i18n'
@@ -21,7 +22,6 @@ export const HeroVisual = ({ locale }: { locale: Locale }) => {
   const lines = [
     ['whoami', terminal.who],
     ['stack', terminal.stack],
-    ['status', terminal.status],
     ['ls ./projects', plural(locale, PROJECTS.length, terminal.projects)],
   ]
   return (
@@ -70,7 +70,7 @@ export const HeroVisual = ({ locale }: { locale: Locale }) => {
       <div className={styles.terminal}>
         {lines.map(([command, output]) => (
           <p key={command}>
-            <span className="text-sky">{command}</span> → {output}
+            <span className="text-sky">{command}</span> <Arrow size={11} /> {output}
           </p>
         ))}
       </div>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Arrow } from '@/components/ui/Arrow'
 import { Tag } from '@/components/ui/Tag'
 import { TechIcon, TechTile } from '@/components/ui/TechIcon'
 import type { Project } from '@/content/projects'
@@ -32,7 +33,8 @@ export const ProjectCard = ({ project, locale }: ProjectCardProps) => {
             ))}
           </span>
           <span className={styles.more}>
-            {common.caseStudy} <span aria-hidden="true">→</span>
+            {common.caseStudy}
+            <Arrow />
           </span>
         </span>
       </span>

@@ -6,7 +6,6 @@ export const styles = {
   logo: 'flex min-h-11 items-center',
   tagline: 'max-w-[340px] text-[15px]',
   email: 'inline-flex min-h-8 items-center font-semibold break-all text-sky hover:text-white',
-  reply: 'text-[14px] text-on-navy-dim',
   column: 'flex flex-col gap-3',
   link: 'inline-flex min-h-8 items-center py-1 text-[15px] leading-snug text-on-navy hover:text-white hover:underline',
   bottom:

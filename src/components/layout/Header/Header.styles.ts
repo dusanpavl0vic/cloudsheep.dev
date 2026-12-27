@@ -15,12 +15,8 @@ export const styles = {
   panelTitle: 'text-[15.5px] font-semibold',
   panelMeta: 'font-mono text-[12px] text-tx-3',
   panelHint: 'text-[14px] leading-snug text-tx-2',
-  panelDark: 'flex flex-col items-start gap-4 bg-navy p-6 text-on-navy',
-  steps: 'flex flex-1 flex-col gap-2',
-  step: 'flex items-baseline gap-2.5 text-[14.5px] font-semibold text-white',
-  stepNumber: 'font-mono text-[12px] font-normal text-sky',
   panelAll:
     'flex flex-col justify-between gap-4 bg-mute p-6 text-hd transition-colors hover:bg-line',
   panelAllTitle: 'font-display text-[24px] leading-tight font-bold',
-  panelAllLink: 'text-[15px] font-semibold text-pri',
+  panelAllLink: 'flex items-center gap-1.5 text-[15px] font-semibold text-pri',
 }
